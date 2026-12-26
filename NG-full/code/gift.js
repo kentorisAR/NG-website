@@ -147,9 +147,10 @@ function draw(){
   if(bag.length>8){const m=document.createElement('button');m.className='more';m.textContent='+'+(bag.length-8);m.onclick=all;put(m,8)}
 }
 function add(id){if(!bag.includes(id)){bag.push(id);try{localStorage.setItem('bag',JSON.stringify(bag))}catch(e){}draw()}}
-bag=bag.filter(find);addEventListener('resize',draw);
+bag=[...new Set(bag.filter(id=>find(id)))];addEventListener('resize',draw);
 addEventListener('storage',e=>{if(e.key==='bag'){try{const v=JSON.parse(e.newValue||'[]');bag=Array.isArray(v)?v.filter(find):[];draw()}catch(err){}}});
 draw();
+window.setGiftLanguage=lang=>{if(U[lang])currentLang=lang};
 window.giftHook=(lang,v,page,who)=>{
   currentLang=lang;
   if(textHandler)window.removeEventListener('greeting:text-complete',textHandler);

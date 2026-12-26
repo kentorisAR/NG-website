@@ -92,7 +92,7 @@ function stop(){clearInterval(timer);clearTimeout(wait);clearInterval(fv);v.paus
 function speak(){clearInterval(fv);v.currentTime=0;v.volume=0;v.play().catch(()=>window.dispatchEvent(new CustomEvent('greeting:audio-failed',{detail:{who}})));fv=fade(v,1,1500)}
 const langs=()=>Object.keys(L).map(k=>`<button data-l="${k}" aria-pressed="${k===lang}">${L[k].n}</button>`).join('');
 function render(){
-  stop();const T=L[lang],name=i=>i===1?T.who:i===2?ASUNA[lang][0]:i===3?HINATA[lang][0]:i===4?KIRITO[lang][0]:i===5?PIKA[lang][0]:i===6?YUNO[lang][0]:i;
+  stop();const T=L[lang];window.setGiftLanguage?.(lang);const name=i=>i===1?T.who:i===2?ASUNA[lang][0]:i===3?HINATA[lang][0]:i===4?KIRITO[lang][0]:i===5?PIKA[lang][0]:i===6?YUNO[lang][0]:i;
   $('lang').innerHTML=langs();
   if(!who){
     const g=s=>'<div class="grid">'+Array.from({length:20},(_,i)=>`<button data-c="${s+i}" title="${name(s+i)}">${s+i===1?`<img src="nanachi-01/nanachi.png" alt="${name(1)}" style="width:100%;height:100%;object-fit:cover;object-position:50% 22%">`:s+i===2?`<img src="Asuna-02/asuna.jpg" alt="${name(2)}" style="width:100%;height:100%;object-fit:cover;object-position:50% 15%">`:s+i===3?`<img src="Hinata-03/hinata.jpg" alt="${name(3)}" style="width:100%;height:100%;object-fit:cover;object-position:50% 23%">`:s+i===4?`<img src="Kirito-04/kirito.jpg" alt="${name(4)}" style="width:100%;height:100%;object-fit:cover;object-position:50% 5%">`:s+i===5?`<img src="Pikachu-05/pikachu.jpg" alt="${name(5)}" style="width:100%;height:100%;object-fit:cover;object-position:50% 45%">`:s+i===6?`<img src="Yuno-06/yuno.jpg" alt="${name(6)}" style="width:100%;height:100%;object-fit:cover;object-position:50% 10%">`:name(s+i)}</button>`).join('')+'</div>';
