@@ -89,7 +89,7 @@ const $=i=>document.getElementById(i),v=new Audio();
 let lang='ru',who=0,timer,wait,fv,fm,busy=false;
 function fade(el,to,ms,id){clearInterval(id);const from=el.volume,s=Date.now();const i=setInterval(()=>{const k=Math.min(1,(Date.now()-s)/ms);el.volume=from+(to-from)*k;if(k===1)clearInterval(i)},40);return i}
 function stop(){clearInterval(timer);clearTimeout(wait);clearInterval(fv);v.pause()}
-function speak(){clearInterval(fv);v.currentTime=0;v.volume=0;v.play().catch(()=>{});fv=fade(v,1,1500)}
+function speak(){clearInterval(fv);v.currentTime=0;v.volume=0;v.play().catch(()=>window.dispatchEvent(new CustomEvent('greeting:audio-failed',{detail:{who}})));fv=fade(v,1,1500)}
 const langs=()=>Object.keys(L).map(k=>`<button data-l="${k}" aria-pressed="${k===lang}">${L[k].n}</button>`).join('');
 function render(){
   stop();const T=L[lang],name=i=>i===1?T.who:i===2?ASUNA[lang][0]:i===3?HINATA[lang][0]:i===4?KIRITO[lang][0]:i===5?PIKA[lang][0]:i===6?YUNO[lang][0]:i;
@@ -105,7 +105,10 @@ function render(){
   if((who<=3||who===6)&&window.giftHook)giftHook(lang,v,$('b'),who);
   if(window.waveHook)waveHook(v,file,$('b'));
   let n=0;const chars=[...text];
-  timer=setInterval(()=>{const p=$('txt');p.textContent=chars.slice(0,++n).join('');$('a').scrollTop=$('a').scrollHeight;if(n>=chars.length)clearInterval(timer)},60);
+  timer=setInterval(()=>{
+    const p=$('txt');p.textContent=chars.slice(0,++n).join('');$('a').scrollTop=$('a').scrollHeight;
+    if(n>=chars.length){clearInterval(timer);window.dispatchEvent(new CustomEvent('greeting:text-complete',{detail:{who}}))}
+  },60);
   if(file){v.src=file;wait=setTimeout(speak,2000)}
 }
 function flip(next,dir){

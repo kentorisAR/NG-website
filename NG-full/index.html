@@ -145,6 +145,7 @@ function draw(ms){
   gift(55,720,95,70,'#e85a5a','#9e2633','#ffe08a');gift(165,742,70,85,'#5aa4ee','#27589c','#fff');
   gift(285,725,115,60,'#a574d8','#5c3691','#ffd25e');gift(395,745,65,52,'#f2b348','#b96e1d','#c2343f');book(t);
   x.setTransform(x.d,0,0,x.d,0,0);
+  garland(t);
   for(let i=1;i<90;i++){x.globalAlpha=.7;el(rnd(i)*W+Math.sin(t+i)*14,(rnd(i+7)*H+t*(20+i%30))%H,1+i%3,1+i%3,'#fff')}
   x.globalAlpha=1;
   requestAnimationFrame(draw);
