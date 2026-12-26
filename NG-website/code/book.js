@@ -75,6 +75,7 @@ function render(){
   $('a').innerHTML=`<button data-back>← ${T.back}</button><p id="txt"></p>`;
   $('b').innerHTML=`<div class="row"><div class="ic" style="overflow:hidden">${who===1?'<img src="nanachi-01/nanachi.png" alt="" style="width:100%;height:100%;object-fit:cover;object-position:50% 22%">':who===2?'<img src="Asuna-02/asuna.jpg" alt="" style="width:100%;height:100%;object-fit:cover;object-position:50% 15%">':who}</div><b>${name(who)}</b>${file?'<button data-play aria-label="Play">▶</button>':''}</div><div id="art">${who===1?'<img src="nanachi-01/nanachi.png" alt="" onerror="this.parentNode.textContent=\'🖼️\'">':who===2?'<img src="Asuna-02/asuna.jpg" alt="">':'🖼️'}</div><div class="row">${langs()}</div>${!file&&who===1?`<p><small>${T.none}</small></p>`:''}`;
   if((who===1||who===2)&&window.giftHook)giftHook(lang,v,$('b'),who);
+  if(window.waveHook)waveHook(v,file,$('b'));
   let n=0;const chars=[...text];
   timer=setInterval(()=>{const p=$('txt');p.textContent=chars.slice(0,++n).join('');$('a').scrollTop=$('a').scrollHeight;if(n>=chars.length)clearInterval(timer)},60);
   if(file){v.src=file;wait=setTimeout(speak,2000)}
