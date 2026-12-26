@@ -9,6 +9,9 @@
 </head>
 <body>
 <canvas id="c" aria-label="Новогодняя комната: ёлка, кот на телевизоре, за окном летит Санта"></canvas>
+<div id="enter" style="position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:#0b0d22cc">
+<button onclick="this.parentNode.remove()" style="font:bold 24px Georgia,serif;color:#4a2b18;background:linear-gradient(#ffdf8a,#f3a93c);border:3px solid #fff3d6;border-radius:40px;padding:18px 36px;cursor:pointer;box-shadow:0 0 40px #ffb83c">Войти в праздник 🎄</button>
+</div>
 <audio id="m" src="sounds/music.mp3" loop preload="auto"></audio>
 <script>
 const m=document.getElementById('m');m.volume=.12;
