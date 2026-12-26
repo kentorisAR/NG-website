@@ -38,8 +38,11 @@ window.waveHook=(v,file,page)=>{
     }else{
       if(analyser&&on)analyser.getByteFrequencyData(freq);
       for(let k=0;k<40;k++){
-        const value=analyser&&on?freq[Math.min(freq.length-1,Math.floor(k/40*freq.length))]/255:0;
-        const pulse=on?Math.abs(Math.sin(v.currentTime*7+k*.58))*.12:0;
+        // Зеркально читаем спектр от центра, чтобы полосы Юно росли симметрично в обе стороны.
+        const distance=Math.abs(k-19.5)/19.5;
+        const bin=Math.min(freq.length-1,Math.floor(distance*(freq.length-1)));
+        const value=analyser&&on?freq[bin]/255:0;
+        const pulse=on?Math.abs(Math.sin(v.currentTime*7+distance*11.6))*.12:0;
         const h=4+(value+pulse)*62;
         x.beginPath();x.roundRect(k*15+3,35-h/2,8,h,4);x.fill();
       }
