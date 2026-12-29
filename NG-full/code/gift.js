@@ -127,7 +127,7 @@ function revealGift(id,lang=currentLang,collect=false,onCollected=null){
     if(collect)add(id);
     if(onCollected)onCollected();
     o.innerHTML='';
-    const img=document.createElement('img');img.src=giftImage(id);img.alt=info[0];if(id==='y-santa-finger')img.className='yuno-gift-art';
+    const img=document.createElement('img');img.src=giftImage(id);img.alt=info[0];img.loading='lazy';img.decoding='async';if(id==='y-santa-finger')img.className='yuno-gift-art';
     img.onerror=()=>{img.remove();const fallback=document.createElement('div');fallback.className='gift-image-fallback';fallback.textContent='🎁';o.prepend(fallback)};
     const card=document.createElement('div');card.className='card';
     const title=document.createElement('b');title.textContent=info[0];
@@ -197,7 +197,7 @@ function view(id){
   if(!find(id))return;
   revealGift(id,currentLang,false);
 }
-function item(id){const b=document.createElement('button'),g=find(id)[1].ru[0];b.title=g;b.innerHTML=`<img class="${id==='y-santa-finger'?'yuno-gift-art':''}" src="${giftImage(id)}" alt="${g}">`;b.onclick=()=>view(id);return b}
+function item(id){const b=document.createElement('button'),g=find(id)[1].ru[0];b.title=g;b.innerHTML=`<img loading="lazy" decoding="async" class="${id==='y-santa-finger'?'yuno-gift-art':''}" src="${giftImage(id)}" alt="${g}">`;b.onclick=()=>view(id);return b}
 function all(){const o=document.createElement('div');o.id='all';o.onclick=e=>{if(e.target===o)o.remove()};o.append(...bag.map(item));document.body.append(o)}
 function draw(){
   sh.textContent='';
@@ -230,7 +230,7 @@ window.giftHook=(lang,v,page,who)=>{
   const check=()=>{
     if(!textDone||!audioDone||!b.isConnected||completed)return;
     completed=true;b.hidden=false;
-    if(who===6&&!audioFailed)window.dispatchEvent(new CustomEvent('greeting:complete',{detail:{who}}));
+    if(who===6)window.dispatchEvent(new CustomEvent('greeting:complete',{detail:{who}}));
   };
   textHandler=e=>{if(e.detail?.who===who){textDone=true;check()}};
   audioFailureHandler=e=>{if(e.detail?.who===who){audioFailed=true;audioDone=true;check()}};
