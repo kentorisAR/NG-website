@@ -139,6 +139,10 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #yuno-secret-open:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #yuno-secret-close{position:absolute;z-index:5;right:1%;top:1%;width:38px;height:38px;border:1px solid #e9c9ff;border-radius:50%;background:#54236e;color:white;font-size:24px;line-height:1;cursor:pointer}
 @media(max-width:600px){#yuno-secret{padding:5px}#yuno-secret-card{width:98vw;max-height:90vh}#yuno-secret-close{width:32px;height:32px;font-size:20px}}
+.yuno-tap-burst{position:fixed;z-index:1000;pointer-events:none;width:1px;height:1px}
+.yuno-tap-burst span{position:absolute;left:0;top:0;color:#ffe7a0;font-size:20px;font-weight:bold;text-shadow:0 0 8px #d69aff,0 0 16px #ffdc83;animation:yuno-tap-pop .68s ease-out forwards}
+.yuno-tap-burst span:nth-child(3n){color:#e6c7ff}
+@keyframes yuno-tap-pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.35)}18%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--distance)),calc(-50% - var(--distance))) scale(.8) rotate(70deg)}}
 </style>`);
 document.body.insertAdjacentHTML('beforeend',`<div id="yuno-secret"><div id="yuno-secret-card"><button id="yuno-secret-close" aria-label="Закрыть">×</button><img id="yuno-secret-art" src="Yuno-06/yuno-santa-card.png" alt="Новогоднее послание от Юно"><button id="yuno-secret-open" aria-label="Посмотреть подарок"></button></div></div>`);
 function showYunoSecret(){
@@ -167,6 +171,9 @@ c.addEventListener('click',event=>{
  if(!giftBox)return;
  yunoGiftTaps++;
  try{localStorage.setItem('yunoGiftTaps',String(yunoGiftTaps))}catch(e){}
+ const burst=document.createElement('div');burst.className='yuno-tap-burst';burst.style.left=event.clientX+'px';burst.style.top=event.clientY+'px';
+ for(let i=0;i<9;i++){const bit=document.createElement('span');bit.textContent=i%3===0?'✦':(i%3===1?'·':'✧');bit.style.setProperty('--angle',(i*40)+'deg');bit.style.setProperty('--distance',(24+(i%3)*10)+'px');burst.append(bit)}
+ document.body.append(burst);setTimeout(()=>burst.remove(),720);
  if(yunoGiftTaps>=27){
   yunoGiftTaps=0;
   try{localStorage.removeItem('yunoGiftTaps')}catch(e){}
