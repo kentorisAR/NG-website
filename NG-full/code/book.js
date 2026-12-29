@@ -141,6 +141,10 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 </style>`);
 document.body.insertAdjacentHTML('beforeend',`<div id="yuno-secret"><div id="yuno-secret-card"><strong>Юно 💗</strong><div id="yuno-secret-message"></div><button id="yuno-secret-close">Закрыть</button></div></div>`);
 function showYunoSecret(){
+ const titles={ru:'Юно 💗',uk:'Юно 💗',en:'Yuno 💗',ja:'ユノ 💗'};
+ const closes={ru:'Закрыть',uk:'Закрити',en:'Close',ja:'閉じる'};
+ $('yuno-secret-card').querySelector('strong').textContent=titles[lang]||titles.ru;
+ $('yuno-secret-close').textContent=closes[lang]||closes.ru;
  $('yuno-secret-message').textContent=yunoSecretText[lang]||yunoSecretText.ru;
  $('yuno-secret').classList.add('on');
 }
@@ -149,7 +153,7 @@ $('yuno-secret').addEventListener('click',e=>{if(e.target.id==='yuno-secret')$('
 c.addEventListener('click',event=>{
  if($('bk').classList.contains('on')||$('yuno-secret').classList.contains('on'))return;
  const px=(event.clientX-OX)/S,py=(event.clientY-OY)/S;
- if(px>=374&&px<=402&&py>=748&&py<=786)showYunoSecret();
+ if(px>=385&&px<=400&&py>=670&&py<=720)showYunoSecret();
 });
 
 })();
