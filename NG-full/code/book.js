@@ -159,9 +159,10 @@ c.addEventListener('click',event=>{
  if($('bk').classList.contains('on')||$('yuno-secret').classList.contains('on')||!yunoGreetingUnlocked)return;
  const px=(event.clientX-OX)/S,py=(event.clientY-OY)/S;
  // Хитбокс повторяет силуэт коробки: крышка или корпус. Пол вокруг не кликабелен.
- const lid=px>=280&&px<=404&&py>=650&&py<=686;
- const body=px>=292&&px<=392&&py>=682&&py<=744;
- if(lid||body)showYunoSecret();
+ const lid=px>=270&&px<=394&&py>=650&&py<=690;
+ const body=px>=278&&px<=386&&py>=680&&py<=744;
+ const finger=px>=318&&px<=352&&py>=638&&py<680;
+ if(lid||body||finger)showYunoSecret();
 });
 
 })();
