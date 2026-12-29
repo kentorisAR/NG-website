@@ -78,7 +78,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #gf .card button{font:inherit;color:#4a2b18;background:#f6e3b8;border:2px solid #b98a45;border-radius:10px;padding:7px 16px;cursor:pointer}
 #gf.yuno-reveal{gap:10px;background:radial-gradient(ellipse at 50% 40%,#302052aa 0%,#090b20f2 72%);padding:24px}
 #gf.yuno-reveal .yuno-art-frame{width:min(44vw,320px);height:min(42vh,300px);min-height:190px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:flex-start;filter:drop-shadow(0 10px 28px #b78aff77);border-radius:18px}
-#gf.yuno-reveal .yuno-art-frame img{height:100%;width:auto;max-width:none;max-height:none;object-fit:contain;object-position:left center;flex:none}
+#gf.yuno-reveal .yuno-art-frame img{height:100%;width:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;flex:none}
 @media(max-width:600px){#gf.yuno-reveal .yuno-art-frame{width:min(72vw,300px);height:min(34vh,250px)}}
 #gf.yuno-reveal .card{max-width:min(780px,90vw);padding:0;background:transparent;border:0;border-radius:0;color:#fff1ff;line-height:1.65;text-shadow:0 2px 3px #17052d,0 0 14px #bd83ff;font-family:'Palatino Linotype','Book Antiqua',Georgia,serif}
 #gf.yuno-reveal .card b{display:block;font-family:'Palatino Linotype','Book Antiqua',Georgia,serif;font-size:clamp(22px,3vw,34px);font-weight:700;letter-spacing:.04em;color:#ffe3a8;text-shadow:0 2px 3px #32134c,0 0 18px #d9a4ff}
@@ -113,7 +113,7 @@ function open(lang,who){
   revealGift(id,lang,true,()=>{delete pending[who];savePending()});
 }
 const find=id=>[...G,...A,...H,...K,...P,...Y].find(g=>g[0]===id);
-const giftImage=id=>{const entry=find(id);const filename=entry?.[2]||`gift-${id}.png`;if(id==='y-santa-finger')return 'Yuno-06/yuno-santa-card.png';return dir(id)+encodeURI(filename)};
+const giftImage=id=>{const entry=find(id);const filename=entry?.[2]||`gift-${id}.png`;if(id==='y-santa-finger')return 'Yuno-06/yuno-santa-gift.svg';return dir(id)+encodeURI(filename)};
 function revealGift(id,lang=currentLang,collect=false,onCollected=null){
   clearTimeout(revealTimer);clearTimeout(lidTimer);
   const entry=find(id);if(!entry)return;
