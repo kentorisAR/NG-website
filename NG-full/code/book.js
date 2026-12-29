@@ -158,7 +158,7 @@ $('yuno-secret').addEventListener('click',e=>{if(e.target.id==='yuno-secret')$('
 c.addEventListener('click',event=>{
  if($('bk').classList.contains('on')||$('yuno-secret').classList.contains('on')||!yunoGreetingUnlocked)return;
  const px=(event.clientX-OX)/S,py=(event.clientY-OY)/S;
- if(px>=285&&px<=400&&py>=725&&py<=785)showYunoSecret();
+ if(px>=285&&px<=400&&py>=665&&py<=725)showYunoSecret();
 });
 
 })();

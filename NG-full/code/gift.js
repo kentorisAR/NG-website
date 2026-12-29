@@ -70,7 +70,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 let revealTimer=null,lidTimer=null;
 function open(lang,who){
   const sets={1:G,2:A,3:H,4:K,5:P,6:Y};
-  const set=sets[who];
+  const set=who===6?Y.filter(g=>g[0]!=='y-santa-finger'):sets[who];
   const messages={
     ru:{done:'Ты уже собрал все подарки от этого персонажа! Загляни к другим друзьям.',close:'Закрыть'},
     uk:{done:'Ти вже зібрав усі подарунки від цього персонажа! Завітай до інших друзів.',close:'Закрити'},
