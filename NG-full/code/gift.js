@@ -111,7 +111,7 @@ function open(lang,who){
   revealGift(id,lang,true,()=>{delete pending[who];savePending()});
 }
 const find=id=>[...G,...A,...H,...K,...P,...Y].find(g=>g[0]===id);
-const giftImage=id=>{const entry=find(id);const filename=entry?.[2]||`gift-${id}.png`;if(id==='y-santa-finger')return '/NG-website/NG-full/Yuno-06/yuno-santa-card.png';return dir(id)+encodeURI(filename)};
+const giftImage=id=>{const entry=find(id);const filename=entry?.[2]||`gift-${id}.png`;if(id==='y-santa-finger')return 'Yuno-06/yuno-santa-card.png';return dir(id)+encodeURI(filename)};
 function revealGift(id,lang=currentLang,collect=false,onCollected=null){
   clearTimeout(revealTimer);clearTimeout(lidTimer);
   const entry=find(id);if(!entry)return;
