@@ -42,7 +42,9 @@ const Y=[
 ['y-bunny',{ru:["Розовый плюшевый зайчик", "Милый мягкий друг с красным бантом."],uk:["Рожевий плюшевий зайчик", "Милий мʼякий друг із червоним бантом."],en:["Pink plush bunny", "A cute soft friend with a red bow."],ja:["ピンクのうさぎのぬいぐるみ", "赤いリボンをつけた、かわいいふわふわの友達。"]}],
 ['y-keys',{ru:["Парные брелоки-сердечки", "Два маленьких брелока, символизирующих особенную связь."],uk:["Парні брелоки-сердечка", "Два маленькі брелоки, що символізують особливий звʼязок."],en:["Matching heart keychains", "Two little keychains that stand for a special bond."],ja:["おそろいのハートキーホルダー", "特別なつながりを表す二つの小さなキーホルダー。"]}],
 ['y-umbrella',{ru:["Красный зонтик", "Чтобы никакой дождь не испортил твои прогулки."],uk:["Червона парасолька", "Щоб жоден дощ не зіпсував твої прогулянки."],en:["Red umbrella", "So that no rain can spoil your walks."],ja:["赤い傘", "雨でお散歩が台なしにならないように。"]}],
-['y-sweets',{ru:["Коробочка сладостей", "Клубничные конфеты и шоколадные сердечки."],uk:["Коробочка солодощів", "Полуничні цукерки та шоколадні сердечка."],en:["Box of sweets", "Strawberry candies and chocolate hearts."],ja:["お菓子の箱", "いちごのキャンディーとハートのチョコレート。"]}]];
+['y-sweets',{ru:["Коробочка сладостей", "Клубничные конфеты и шоколадные сердечки."],uk:["Коробочка солодощів", "Полуничні цукерки та шоколадні сердечка."],en:["Box of sweets", "Strawberry candies and chocolate hearts."],ja:["お菓子の箱", "いちごのキャンディーとハートのチョコレート。"]}],
+['y-santa-finger',{ru:["Сувенир от Санты","Хе-хе~ Я тренировалась метать ножи и случайно попала в Санту. Честно-честно, я не вру! Он оказался не в том месте и не в то время. Но Новый год же нельзя отменять из-за такой мелочи, правда? Я позаимствовала его костюм и сама развезла подарки. А это — маленький сувенир с того вечера. Я сохранила его специально для тебя, дорогой~ 💗"],uk:["Сувенір від Санти","Хе-хе~ Я тренувалася метати ножі й випадково влучила в Санту. Чесно-чесно, я не брешу! Він просто опинився не в тому місці й не в той час. Але ж не скасовувати Новий рік через таку дрібницю, правда? Я позичила його костюм і сама розвезла подарунки. А це — маленький сувенір із того вечора. Я зберегла його спеціально для тебе, любий~ 💗"],en:["A Little Souvenir from Santa","Hehe~ I was practising my knife throwing and accidentally hit Santa. I promise, I’m telling the truth! He was simply in the wrong place at the wrong time. But we couldn’t cancel New Year over a tiny mishap, could we? So I borrowed his outfit and delivered the presents myself. And this is a little souvenir from that evening. I saved it especially for you, dear~ 💗"],ja:["サンタさんからの小さなお土産","えへへ〜、ナイフ投げの練習をしていたら、うっかりサンタさんに当たっちゃったの。ほんとうだよ、嘘じゃないよ！サンタさんがたまたま悪い場所にいただけなの。だからって新年を中止にはできないでしょ？それで衣装をちょっと借りて、私がみんなにプレゼントを届けたんだ。これはその夜の小さなお土産。あなたのために取っておいたんだよ〜💗"]},"gift-y-santa-finger.svg"]];
+
 let currentLang='ru',textHandler=null,audioFailureHandler=null;
 let bag=[];
 try{const saved=JSON.parse(localStorage.getItem('bag'));bag=Array.isArray(saved)?saved.filter(id=>typeof id==='string'):[]}catch(e){}
@@ -168,6 +170,7 @@ bag=[...new Set(bag.filter(id=>find(id)))];addEventListener('resize',draw);
 addEventListener('storage',e=>{if(e.key==='bag'){try{const v=JSON.parse(e.newValue||'[]');bag=Array.isArray(v)?v.filter(find):[];draw()}catch(err){}}});
 draw();
 window.setGiftLanguage=lang=>{if(U[lang])currentLang=lang};
+window.showSecretYunoGift=()=>{add('y-santa-finger');view('y-santa-finger')};
 window.giftHook=(lang,v,page,who)=>{
   currentLang=lang;
   if(textHandler)window.removeEventListener('greeting:text-complete',textHandler);
