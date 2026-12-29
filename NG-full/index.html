@@ -9,9 +9,24 @@
 </head>
 <body>
 <canvas id="c" aria-label="Новогодняя комната: ёлка, кот на телевизоре, за окном летит Санта"></canvas>
-<div id="enter" style="position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:#0b0d22cc">
-<button onclick="this.parentNode.remove()" style="font:bold 24px Georgia,serif;color:#4a2b18;background:linear-gradient(#ffdf8a,#f3a93c);border:3px solid #fff3d6;border-radius:40px;padding:18px 36px;cursor:pointer;box-shadow:0 0 40px #ffb83c">Войти в праздник 🎄</button>
+<div id="gate">
+  <div id="countdown">
+    <div class="gate-title">🎅 Дед Мороз будет через</div>
+    <div id="clock">--д --:--:--</div>
+    <div class="gate-note">Пожалуйста, не входите в комнату до Нового года.<br>Не портите себе новогоднюю магию ✨</div>
+  </div>
+  <button id="tv-access" title="Сервисная кнопка телевизора" aria-label="Секретный вход">⚙</button>
 </div>
+<style>
+#gate{position:fixed;inset:0;z-index:9;pointer-events:none;font-family:Georgia,serif;color:#fff4d4;text-align:center;text-shadow:0 2px 5px #10132a,0 0 16px #ffcf75}
+#countdown{position:absolute;top:max(22px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(92vw,650px);padding:13px 18px 15px;border:1px solid #f7d58b99;border-radius:18px;background:#11152dbb;box-shadow:0 8px 35px #0005;box-sizing:border-box}
+.gate-title{font-size:clamp(18px,3vw,29px);font-weight:bold;color:#ffe2a0}
+#clock{font-size:clamp(27px,6vw,54px);font-weight:bold;letter-spacing:2px;font-variant-numeric:tabular-nums;margin:5px 0}
+.gate-note{font-size:clamp(12px,1.8vw,16px);line-height:1.45;color:#fff4dc}
+#tv-access{position:absolute;pointer-events:auto;left:calc(var(--tv-x, 80%) + 0px);top:var(--tv-y, 55%);width:clamp(27px,3vw,38px);height:clamp(27px,3vw,38px);border:1px solid #ffe5a5;border-radius:50%;background:linear-gradient(#f8d88d,#a75b2c);color:#442313;font-size:17px;cursor:pointer;box-shadow:0 0 13px #ffd36b99}
+#tv-access:focus-visible{outline:3px solid white;outline-offset:3px}
+@media(max-width:600px){#countdown{top:12px;padding:10px 12px}#tv-access{left:calc(var(--tv-x, 80%) - 5px)}}
+</style>
 <audio id="m" src="sounds/music.mp3" loop preload="auto"></audio>
 <script>
 const m=document.getElementById('m');m.volume=.12;
@@ -151,6 +166,34 @@ function draw(ms){
   requestAnimationFrame(draw);
 }
 requestAnimationFrame(draw);
+</script>
+<script>
+(()=>{
+ const gate=document.getElementById('gate'),clock=document.getElementById('clock'),access=document.getElementById('tv-access');
+ const deadline=Date.parse('2027-01-01T00:00:00+02:00');
+ const fmt=n=>String(n).padStart(2,'0');
+ function tick(){
+  const ms=Math.max(0,deadline-Date.now()),total=Math.floor(ms/1000);
+  const days=Math.floor(total/86400),hours=Math.floor(total%86400/3600),mins=Math.floor(total%3600/60),secs=total%60;
+  clock.textContent=days+'д '+fmt(hours)+':'+fmt(mins)+':'+fmt(secs);
+  if(ms<=0){gate.remove();clearInterval(loop)}
+ }
+ const loop=setInterval(tick,250);tick();
+ function placeTV(){
+  const scale=window.S||1,ox=window.OX||0,oy=window.OY||0;
+  const x=ox+1080*scale,y=oy+485*scale;
+  access.style.setProperty('--tv-x',x+'px');access.style.setProperty('--tv-y',y+'px');
+ }
+ placeTV();addEventListener('resize',placeTV);
+ access.addEventListener('click',()=>{
+  const entered=prompt('Секретный пароль для раннего входа:');
+  if(entered===null)return;
+  if(entered===atob('c25vdy0yNzEy')){
+   gate.remove();clearInterval(loop);
+   alert('Секретный вход открыт. Добро пожаловать! 🎄');
+  }else alert('Неверный пароль. Дед Мороз всё видит… 👀');
+ });
+})();
 </script>
 <script src="code/gift.js"></script>
 <script src="code/wave.js"></script>
