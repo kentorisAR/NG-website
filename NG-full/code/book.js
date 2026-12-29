@@ -133,6 +133,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #yuno-secret{position:fixed;inset:0;z-index:30;display:none;place-items:center;background:#100b1dcc;padding:12px;box-sizing:border-box}
 #yuno-secret.on{display:grid}
 #yuno-secret-card{position:relative;width:min(96vw,1400px);aspect-ratio:1665/937;max-height:92vh;display:block;overflow:hidden}
+#yuno-secret-card picture{display:block;width:100%;height:100%}
 #yuno-secret-art{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 28px #0009)}
 #yuno-secret-open{position:absolute;left:58.8%;top:76.2%;width:25.5%;height:10.5%;padding:0;border:0;border-radius:40px;background:transparent;cursor:pointer;z-index:4;touch-action:manipulation}
 #yuno-secret-open:hover{background:#ffffff0a}
@@ -144,7 +145,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .yuno-tap-burst span:nth-child(3n){color:#e6c7ff}
 @keyframes yuno-tap-pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.35)}18%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--distance)),calc(-50% - var(--distance))) scale(.8) rotate(70deg)}}
 </style>`);
-document.body.insertAdjacentHTML('beforeend',`<div id="yuno-secret"><div id="yuno-secret-card"><button id="yuno-secret-close" aria-label="Закрыть">×</button><img id="yuno-secret-art" src="Yuno-06/yuno-santa-card.png" alt="Новогоднее послание от Юно" loading="lazy" decoding="async"><button id="yuno-secret-open" aria-label="Посмотреть подарок"></button></div></div>`);
+document.body.insertAdjacentHTML('beforeend',`<div id="yuno-secret"><div id="yuno-secret-card"><button id="yuno-secret-close" aria-label="Закрыть">×</button><picture><source srcset="Yuno-06/yuno-santa-card.webp" type="image/webp"><img id="yuno-secret-art" src="Yuno-06/yuno-santa-card.png" alt="Новогоднее послание от Юно" loading="lazy" decoding="async"></picture><button id="yuno-secret-open" aria-label="Посмотреть подарок"></button></div></div>`);
 function showYunoSecret(){
  if(!yunoGreetingUnlocked)return;
  $('yuno-secret').classList.add('on');
