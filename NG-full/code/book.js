@@ -157,12 +157,21 @@ $('yuno-secret-open').onclick=()=>{
  window.showSecretYunoGift?.();
 };
 $('yuno-secret').addEventListener('click',e=>{if(e.target.id==='yuno-secret')$('yuno-secret').classList.remove('on')});
+let yunoGiftTaps=0;
+try{yunoGiftTaps=Math.max(0,Math.min(26,Number(localStorage.getItem('yunoGiftTaps'))||0))}catch(e){}
 c.addEventListener('click',event=>{
  if($('bk').classList.contains('on')||$('yuno-secret').classList.contains('on')||!yunoGreetingUnlocked)return;
  const px=(event.clientX-OX)/S,py=(event.clientY-OY)/S;
- // Невидимая, немного увеличенная зона на верхнем правом углу коробки.
- const giftBox=px>=332&&px<=358&&py>=656&&py<=682;
- if(giftBox)showYunoSecret();
+ // Вся поверхность фиолетовой коробки доступна для поиска пасхалки.
+ const giftBox=px>=280&&px<=350&&py>=659&&py<=744;
+ if(!giftBox)return;
+ yunoGiftTaps++;
+ try{localStorage.setItem('yunoGiftTaps',String(yunoGiftTaps))}catch(e){}
+ if(yunoGiftTaps>=27){
+  yunoGiftTaps=0;
+  try{localStorage.removeItem('yunoGiftTaps')}catch(e){}
+  showYunoSecret();
+ }
 });
 
 })();
