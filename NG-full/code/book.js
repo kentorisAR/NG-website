@@ -141,7 +141,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #yuno-secret-close{position:absolute;right:-10px;top:-10px;width:38px;height:38px;border:1px solid #e9c9ff;border-radius:50%;background:#54236e;color:white;font-size:24px;line-height:1;cursor:pointer}
 @media(max-width:600px){#yuno-secret-card{width:96vw}#yuno-secret-open{left:60%;top:82%;width:29%;height:13%}#yuno-secret-close{right:0;top:-34px}}
 </style>`);
-document.body.insertAdjacentHTML('beforeend',`<div id="yuno-secret"><div id="yuno-secret-card"><img src="Yuno-06/gift-y-santa-finger.png" alt="Новогодняя карточка от Юно"><button id="yuno-secret-open" aria-label="Посмотреть подарок"></button><button id="yuno-secret-close" aria-label="Закрыть">×</button></div></div>`);
+document.body.insertAdjacentHTML('beforeend',`<div id="yuno-secret"><div id="yuno-secret-card"><img src="Yuno-06/yuno-santa-card.png" alt="Новогодняя карточка от Юно"><button id="yuno-secret-open" aria-label="Посмотреть подарок"></button><button id="yuno-secret-close" aria-label="Закрыть">×</button></div></div>`);
 function showYunoSecret(){
  $('yuno-secret').classList.add('on');
 }
