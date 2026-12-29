@@ -134,9 +134,9 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #yuno-secret.on{display:grid}
 #yuno-secret-card{position:relative;width:min(94vw,1000px,184vh);aspect-ratio:2/1;max-height:92vh;display:block;flex:none}
 #yuno-secret-card img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 42px #0009);pointer-events:none}
-#yuno-secret-open{position:absolute;z-index:4;left:60%;top:84%;width:28%;height:12%;display:block;margin:0;padding:0;border:0;border-radius:44px;background:transparent;appearance:none;-webkit-appearance:none;cursor:pointer;pointer-events:auto;touch-action:manipulation}
+#yuno-secret-open{position:absolute;z-index:4;left:59%;top:82%;width:30%;height:16%;display:block;margin:0;padding:0;border:0;border-radius:44px;background:transparent;appearance:none;-webkit-appearance:none;cursor:pointer;pointer-events:auto;touch-action:manipulation}
 #yuno-secret-close{position:absolute;z-index:5;right:-10px;top:-10px;width:38px;height:38px;border:1px solid #e9c9ff;border-radius:50%;background:#54236e;color:white;font-size:24px;line-height:1;cursor:pointer}
-@media(max-width:600px){#yuno-secret-card{width:96vw}#yuno-secret-open{left:60%;top:84%;width:28%;height:12%}#yuno-secret-close{right:0;top:-34px}}
+@media(max-width:600px){#yuno-secret-card{width:96vw}#yuno-secret-open{left:59%;top:82%;width:30%;height:16%}#yuno-secret-close{right:0;top:-34px}}
 </style>`);
 document.body.insertAdjacentHTML('beforeend',`<div id="yuno-secret"><div id="yuno-secret-card"><img src="Yuno-06/yuno-santa-card.png" alt="Новогодняя карточка от Юно"><button id="yuno-secret-open" aria-label="Посмотреть подарок"></button><button id="yuno-secret-close" aria-label="Закрыть">×</button></div></div>`);
 function showYunoSecret(){
@@ -158,11 +158,9 @@ $('yuno-secret').addEventListener('click',e=>{if(e.target.id==='yuno-secret')$('
 c.addEventListener('click',event=>{
  if($('bk').classList.contains('on')||$('yuno-secret').classList.contains('on')||!yunoGreetingUnlocked)return;
  const px=(event.clientX-OX)/S,py=(event.clientY-OY)/S;
- // Хитбокс повторяет силуэт коробки: крышка или корпус. Пол вокруг не кликабелен.
- const lid=px>=270&&px<=394&&py>=650&&py<=690;
- const body=px>=278&&px<=386&&py>=680&&py<=744;
- const finger=px>=318&&px<=352&&py>=638&&py<680;
- if(lid||body||finger)showYunoSecret();
+ // Узкая зона строго по контуру обычной фиолетовой коробки.
+ const giftBox=px>=273&&px<=378&&py>=653&&py<=744;
+ if(giftBox)showYunoSecret();
 });
 
 })();
