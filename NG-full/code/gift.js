@@ -184,17 +184,17 @@ window.giftHook=(lang,v,page,who)=>{
   const b=document.createElement('button');b.className='gb';b.textContent='🎁 '+U[lang][0];b.hidden=true;
   b.onclick=()=>{v.pause();open(lang,who)};
   page.querySelector('.row').append(b);
-  let textDone=false,audioDone=!page.querySelector('[data-play]'),completed=false;
+  let textDone=false,audioDone=!page.querySelector('[data-play]'),audioFailed=false,completed=false;
   const check=()=>{
     if(!textDone||!audioDone||!b.isConnected||completed)return;
     completed=true;b.hidden=false;
-    window.dispatchEvent(new CustomEvent('greeting:complete',{detail:{who}}));
+    if(who===6&&!audioFailed)window.dispatchEvent(new CustomEvent('greeting:complete',{detail:{who}}));
   };
   textHandler=e=>{if(e.detail?.who===who){textDone=true;check()}};
-  audioFailureHandler=e=>{if(e.detail?.who===who){audioDone=true;check()}};
+  audioFailureHandler=e=>{if(e.detail?.who===who){audioFailed=true;audioDone=true;check()}};
   window.addEventListener('greeting:text-complete',textHandler);
   window.addEventListener('greeting:audio-failed',audioFailureHandler);
   v.onended=()=>{audioDone=true;check()};
-  v.onerror=()=>{audioDone=true;check()};
+  v.onerror=()=>{audioFailed=true;audioDone=true;check()};
 };
 })();
