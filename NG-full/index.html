@@ -149,17 +149,8 @@ function book(t){
   line('M488 752l36 8M488 764l36 8M546 760l36-8M546 772l36-8','#b98a45',2);
 }
 function drawYunoGift(){
-  // Обычная фиолетовая коробка; маленькое тёмное сердечко — скрытая метка Юно.
+  // Обычная фиолетовая коробка без заметной метки: пасхалка спрятана в её углу.
   gift(280,744,70,85,'#9b65c9','#54267e','#ffe39a');
-  x.save();
-  x.beginPath();
-  x.moveTo(342,668);
-  x.bezierCurveTo(338,664,333,669,342,677);
-  x.bezierCurveTo(351,669,346,664,342,668);
-  x.closePath();
-  x.fillStyle='#3b2055';
-  x.fill();
-  x.restore();
 }
 function draw(ms){
   const t=ms/1000;
