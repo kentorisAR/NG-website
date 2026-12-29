@@ -130,18 +130,17 @@ addEventListener('resize',place);place();
 let yunoGreetingUnlocked=false;
 try{yunoGreetingUnlocked=sessionStorage.getItem('yunoGreetingComplete')==='1'}catch(e){}
 document.head.insertAdjacentHTML('beforeend',`<style>
-#yuno-secret{position:fixed;inset:0;z-index:30;display:none;place-items:center;background:#100b1dcc;padding:18px;box-sizing:border-box}
+#yuno-secret{position:fixed;inset:0;z-index:30;display:none;place-items:center;background:#100b1dcc;padding:12px;box-sizing:border-box}
 #yuno-secret.on{display:grid}
-#yuno-secret-card{position:relative;width:min(92vw,760px);min-height:340px;max-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:clamp(24px,5vw,48px);box-sizing:border-box;border:2px solid #d9a8ff;border-radius:28px;background:radial-gradient(ellipse at 25% 20%,#8e62bd 0%,#59327e 48%,#32184e 100%);box-shadow:0 18px 55px #000b,0 0 30px #c78cff55;color:#fff3ff;text-align:center;font-family:Georgia,serif}
-#yuno-secret-card:before{content:'✦  ♡  ✧  ♡  ✦';position:absolute;top:16px;left:0;right:0;color:#f4d7ff;font-size:20px;letter-spacing:12px;opacity:.85}
-#yuno-secret-card h2{margin:12px 0 0;font-size:clamp(25px,4vw,38px);color:#ffe2ff;text-shadow:0 2px 8px #27113e}
-#yuno-secret-card p{max-width:580px;margin:0;font-size:clamp(15px,2vw,19px);line-height:1.65;color:#fff0ff}
-#yuno-secret-open{position:relative;z-index:4;display:block;width:min(340px,82%);min-height:58px;margin:8px 0 0;padding:12px 22px;border:2px solid #f2d3ff;border-radius:40px;background:linear-gradient(180deg,#c88af0,#7836a6 55%,#552078);box-shadow:0 4px 0 #321047,0 0 20px #e0aaff88;color:#fff;font: bold clamp(16px,2vw,20px) Georgia,serif;cursor:pointer;pointer-events:auto;touch-action:manipulation}
-#yuno-secret-open:hover{filter:brightness(1.12)}
-#yuno-secret-close{position:absolute;z-index:5;right:12px;top:12px;width:38px;height:38px;border:1px solid #e9c9ff;border-radius:50%;background:#54236e;color:white;font-size:24px;line-height:1;cursor:pointer}
-@media(max-width:600px){#yuno-secret-card{width:94vw;min-height:320px;padding:44px 20px 28px}#yuno-secret-card:before{letter-spacing:5px}#yuno-secret-open{width:90%}}
+#yuno-secret-card{position:relative;width:min(96vw,1400px);aspect-ratio:1665/937;max-height:92vh;display:block;overflow:hidden}
+#yuno-secret-art{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 28px #0009)}
+#yuno-secret-open{position:absolute;left:58.8%;top:76.2%;width:25.5%;height:10.5%;padding:0;border:0;border-radius:40px;background:transparent;cursor:pointer;z-index:4;touch-action:manipulation}
+#yuno-secret-open:hover{background:#ffffff0a}
+#yuno-secret-open:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#yuno-secret-close{position:absolute;z-index:5;right:1%;top:1%;width:38px;height:38px;border:1px solid #e9c9ff;border-radius:50%;background:#54236e;color:white;font-size:24px;line-height:1;cursor:pointer}
+@media(max-width:600px){#yuno-secret{padding:5px}#yuno-secret-card{width:98vw;max-height:90vh}#yuno-secret-close{width:32px;height:32px;font-size:20px}}
 </style>`);
-document.body.insertAdjacentHTML('beforeend',`<div id="yuno-secret"><div id="yuno-secret-card"><button id="yuno-secret-close" aria-label="Закрыть">×</button><h2>Сувенир от Санты</h2><p>Хе-хе~ Я кое-что сохранила с того самого вечера. Это маленький сувенир, который я приготовила специально для тебя, дорогой~ Надеюсь, ты оценишь мои старания. ♡</p><button id="yuno-secret-open">✦ Посмотреть подарок ✦</button></div></div>`);
+document.body.insertAdjacentHTML('beforeend',`<div id="yuno-secret"><div id="yuno-secret-card"><button id="yuno-secret-close" aria-label="Закрыть">×</button><img id="yuno-secret-art" src="Yuno-06/yuno-santa-card.png" alt="Новогоднее послание от Юно"><button id="yuno-secret-open" aria-label="Посмотреть подарок"></button></div></div>`);
 function showYunoSecret(){
  if(!yunoGreetingUnlocked)return;
  $('yuno-secret').classList.add('on');
@@ -161,8 +160,8 @@ $('yuno-secret').addEventListener('click',e=>{if(e.target.id==='yuno-secret')$('
 c.addEventListener('click',event=>{
  if($('bk').classList.contains('on')||$('yuno-secret').classList.contains('on')||!yunoGreetingUnlocked)return;
  const px=(event.clientX-OX)/S,py=(event.clientY-OY)/S;
- // Маленькая скрытая зона вокруг тёмного сердечка на верхнем правом углу коробки.
- const giftBox=px>=336&&px<=352&&py>=660&&py<=678;
+ // Невидимая, немного увеличенная зона на верхнем правом углу коробки.
+ const giftBox=px>=332&&px<=358&&py>=656&&py<=682;
  if(giftBox)showYunoSecret();
 });
 
