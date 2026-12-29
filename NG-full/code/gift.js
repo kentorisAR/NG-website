@@ -50,9 +50,10 @@ let bag=[];
 try{
   const saved=JSON.parse(localStorage.getItem('bag'));
   bag=Array.isArray(saved)?saved.filter(id=>typeof id==='string'): [];
-  let greetingDone=false;
-  try{greetingDone=sessionStorage.getItem('yunoGreetingComplete')==='1'}catch(e){}
-  if(!greetingDone&&bag.includes('y-santa-finger')){
+  let claimed=false;
+  try{claimed=localStorage.getItem('yunoSantaGiftClaimed')==='1'}catch(e){}
+  // Старый тестовый предмет не должен появляться на полке до получения через новую пасхалку.
+  if(!claimed&&bag.includes('y-santa-finger')){
     bag=bag.filter(id=>id!=='y-santa-finger');
     localStorage.setItem('bag',JSON.stringify(bag));
   }
@@ -183,7 +184,13 @@ bag=[...new Set(bag.filter(id=>find(id)))];addEventListener('resize',draw);
 addEventListener('storage',e=>{if(e.key==='bag'){try{const v=JSON.parse(e.newValue||'[]');bag=Array.isArray(v)?v.filter(find):[];draw()}catch(err){}}});
 draw();
 window.setGiftLanguage=lang=>{if(U[lang])currentLang=lang};
-window.showSecretYunoGift=()=>{add('y-santa-finger');view('y-santa-finger')};
+window.showSecretYunoGift=()=>{
+  let unlocked=false;
+  try{unlocked=sessionStorage.getItem('yunoGreetingComplete')==='1'}catch(e){}
+  if(!unlocked)return;
+  try{localStorage.setItem('yunoSantaGiftClaimed','1')}catch(e){}
+  add('y-santa-finger');view('y-santa-finger');
+};
 window.giftHook=(lang,v,page,who)=>{
   currentLang=lang;
   if(textHandler)window.removeEventListener('greeting:text-complete',textHandler);
