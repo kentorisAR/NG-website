@@ -77,7 +77,9 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #gf .card p{white-space:pre-wrap;margin:10px 0 14px}
 #gf .card button{font:inherit;color:#4a2b18;background:#f6e3b8;border:2px solid #b98a45;border-radius:10px;padding:7px 16px;cursor:pointer}
 #gf.yuno-reveal{gap:10px;background:radial-gradient(ellipse at 50% 40%,#302052aa 0%,#090b20f2 72%);padding:24px}
-#gf.yuno-reveal>img{width:min(62vw,520px);height:min(62vw,520px);max-width:80vw;max-height:48vh;object-fit:cover;object-position:left center;filter:drop-shadow(0 10px 28px #b78aff77)}
+#gf.yuno-reveal .yuno-art-frame{width:min(44vw,320px);height:min(42vh,300px);min-height:190px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:flex-start;filter:drop-shadow(0 10px 28px #b78aff77);border-radius:18px}
+#gf.yuno-reveal .yuno-art-frame img{height:100%;width:auto;max-width:none;max-height:none;object-fit:contain;object-position:left center;flex:none}
+@media(max-width:600px){#gf.yuno-reveal .yuno-art-frame{width:min(72vw,300px);height:min(34vh,250px)}}
 #gf.yuno-reveal .card{max-width:min(780px,90vw);padding:0;background:transparent;border:0;border-radius:0;color:#fff1ff;line-height:1.65;text-shadow:0 2px 3px #17052d,0 0 14px #bd83ff;font-family:'Palatino Linotype','Book Antiqua',Georgia,serif}
 #gf.yuno-reveal .card b{display:block;font-family:'Palatino Linotype','Book Antiqua',Georgia,serif;font-size:clamp(22px,3vw,34px);font-weight:700;letter-spacing:.04em;color:#ffe3a8;text-shadow:0 2px 3px #32134c,0 0 18px #d9a4ff}
 #gf.yuno-reveal .card p{font-size:clamp(16px,1.8vw,21px);margin:10px 0 12px;white-space:pre-wrap}
@@ -131,7 +133,7 @@ function revealGift(id,lang=currentLang,collect=false,onCollected=null){
     const title=document.createElement('b');title.textContent=info[0];
     const desc=document.createElement('p');desc.textContent=info[1];
     const close=document.createElement('button');close.textContent=messages[lang]||messages.ru;close.onclick=()=>o.remove();
-    card.append(title,desc,close);o.append(img,card);
+    card.append(title,desc,close);if(id==='y-santa-finger'){const frame=document.createElement('div');frame.className='yuno-art-frame';frame.append(img);o.append(frame,card)}else{o.append(img,card)}
     for(let i=0;i<18;i++){const spark=document.createElement('span');spark.className='sp';spark.textContent=i%2?'✦':'❄';spark.style.setProperty('--x',Math.cos(i)*(120+i*6)+'px');spark.style.setProperty('--y',Math.sin(i)*(120+i*6)+'px');o.append(spark)}
   };
   document.body.append(o);
