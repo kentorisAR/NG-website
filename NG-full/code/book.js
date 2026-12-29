@@ -133,21 +133,16 @@ const yunoSecretText={
  ja:'えへへ〜！秘密を見つけたね、あなた！プレゼントに気づいてくれるって信じてたよ。あなたのためだけに、特別なものを残したかったの…💗\n\nぜんぶ私が準備したんだよ。ほかの誰にも先に見つからないように、ちゃんと確認したの。あなたのためなら、これくらい何でもないよ〜\n\nあけましておめでとう！忘れないでね。私はいつもそばにいるよ。ううん…ほとんど、いつも。♥'
 };
 document.head.insertAdjacentHTML('beforeend',`<style>
-#yuno-secret{position:fixed;inset:0;z-index:30;display:none;place-items:center;background:#100b1dcc;font-family:Georgia,serif;padding:18px;box-sizing:border-box}
+#yuno-secret{position:fixed;inset:0;z-index:30;display:none;place-items:center;background:#100b1dcc;padding:18px;box-sizing:border-box}
 #yuno-secret.on{display:grid}
-#yuno-secret-card{width:min(92vw,540px);padding:26px 28px;border:2px solid #d88aa8;border-radius:18px;background:radial-gradient(circle at top,#fff0f5,#f4d9e4 72%);color:#54243a;box-shadow:0 18px 60px #0009,0 0 28px #f38ab866;white-space:pre-line;line-height:1.65;font-size:clamp(15px,2vw,18px);text-align:left}
-#yuno-secret-card strong{display:block;text-align:center;font-size:24px;color:#a52d62;margin-bottom:16px}
-#yuno-secret-card button{display:block;margin:20px auto 0;border:1px solid #a34b70;border-radius:20px;padding:9px 25px;background:#a83e6c;color:white;font:inherit;cursor:pointer}
+#yuno-secret-card{position:relative;width:min(94vw,1000px);max-height:92vh;display:flex;align-items:center;justify-content:center}
+#yuno-secret-card img{display:block;width:100%;height:auto;max-height:92vh;object-fit:contain;filter:drop-shadow(0 18px 42px #0009)}
+#yuno-secret-open{position:absolute;left:61%;top:82%;width:27%;height:12%;border:0;border-radius:40px;background:transparent;cursor:pointer}
+#yuno-secret-close{position:absolute;right:-10px;top:-10px;width:38px;height:38px;border:1px solid #e9c9ff;border-radius:50%;background:#54236e;color:white;font-size:24px;line-height:1;cursor:pointer}
+@media(max-width:600px){#yuno-secret-card{width:96vw}#yuno-secret-open{left:60%;top:82%;width:29%;height:13%}#yuno-secret-close{right:0;top:-34px}}
 </style>`);
-document.body.insertAdjacentHTML('beforeend',`<div id="yuno-secret"><div id="yuno-secret-card"><strong>Юно 💗</strong><div id="yuno-secret-message"></div><button id="yuno-secret-open">Посмотреть подарок 🎁</button><button id="yuno-secret-close">Закрыть</button></div></div>`);
+document.body.insertAdjacentHTML('beforeend',`<div id="yuno-secret"><div id="yuno-secret-card"><img src="Yuno-06/gift-y-santa-finger.png" alt="Новогодняя карточка от Юно"><button id="yuno-secret-open" aria-label="Посмотреть подарок"></button><button id="yuno-secret-close" aria-label="Закрыть">×</button></div></div>`);
 function showYunoSecret(){
- const titles={ru:'Юно 💗',uk:'Юно 💗',en:'Yuno 💗',ja:'ユノ 💗'};
- const closes={ru:'Закрыть',uk:'Закрити',en:'Close',ja:'閉じる'};
- const opens={ru:'Посмотреть подарок 🎁',uk:'Подивитися подарунок 🎁',en:'See the gift 🎁',ja:'プレゼントを見る 🎁'};
- $('yuno-secret-card').querySelector('strong').textContent=titles[lang]||titles.ru;
- $('yuno-secret-close').textContent=closes[lang]||closes.ru;
- $('yuno-secret-open').textContent=opens[lang]||opens.ru;
- $('yuno-secret-message').textContent=yunoSecretText[lang]||yunoSecretText.ru;
  $('yuno-secret').classList.add('on');
 }
 $('yuno-secret-close').onclick=()=> $('yuno-secret').classList.remove('on');
