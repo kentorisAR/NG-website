@@ -139,16 +139,22 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #yuno-secret-card strong{display:block;text-align:center;font-size:24px;color:#a52d62;margin-bottom:16px}
 #yuno-secret-card button{display:block;margin:20px auto 0;border:1px solid #a34b70;border-radius:20px;padding:9px 25px;background:#a83e6c;color:white;font:inherit;cursor:pointer}
 </style>`);
-document.body.insertAdjacentHTML('beforeend',`<div id="yuno-secret"><div id="yuno-secret-card"><strong>Юно 💗</strong><div id="yuno-secret-message"></div><button id="yuno-secret-close">Закрыть</button></div></div>`);
+document.body.insertAdjacentHTML('beforeend',`<div id="yuno-secret"><div id="yuno-secret-card"><strong>Юно 💗</strong><div id="yuno-secret-message"></div><button id="yuno-secret-open">Посмотреть подарок 🎁</button><button id="yuno-secret-close">Закрыть</button></div></div>`);
 function showYunoSecret(){
  const titles={ru:'Юно 💗',uk:'Юно 💗',en:'Yuno 💗',ja:'ユノ 💗'};
  const closes={ru:'Закрыть',uk:'Закрити',en:'Close',ja:'閉じる'};
+ const opens={ru:'Посмотреть подарок 🎁',uk:'Подивитися подарунок 🎁',en:'See the gift 🎁',ja:'プレゼントを見る 🎁'};
  $('yuno-secret-card').querySelector('strong').textContent=titles[lang]||titles.ru;
  $('yuno-secret-close').textContent=closes[lang]||closes.ru;
+ $('yuno-secret-open').textContent=opens[lang]||opens.ru;
  $('yuno-secret-message').textContent=yunoSecretText[lang]||yunoSecretText.ru;
  $('yuno-secret').classList.add('on');
 }
 $('yuno-secret-close').onclick=()=> $('yuno-secret').classList.remove('on');
+$('yuno-secret-open').onclick=()=>{
+ $('yuno-secret').classList.remove('on');
+ window.showSecretYunoGift?.();
+};
 $('yuno-secret').addEventListener('click',e=>{if(e.target.id==='yuno-secret')$('yuno-secret').classList.remove('on')});
 c.addEventListener('click',event=>{
  if($('bk').classList.contains('on')||$('yuno-secret').classList.contains('on'))return;
