@@ -43,7 +43,7 @@ const Y=[
 ['y-keys',{ru:["Парные брелоки-сердечки", "Два маленьких брелока, символизирующих особенную связь."],uk:["Парні брелоки-сердечка", "Два маленькі брелоки, що символізують особливий звʼязок."],en:["Matching heart keychains", "Two little keychains that stand for a special bond."],ja:["おそろいのハートキーホルダー", "特別なつながりを表す二つの小さなキーホルダー。"]}],
 ['y-umbrella',{ru:["Красный зонтик", "Чтобы никакой дождь не испортил твои прогулки."],uk:["Червона парасолька", "Щоб жоден дощ не зіпсував твої прогулянки."],en:["Red umbrella", "So that no rain can spoil your walks."],ja:["赤い傘", "雨でお散歩が台なしにならないように。"]}],
 ['y-sweets',{ru:["Коробочка сладостей", "Клубничные конфеты и шоколадные сердечки."],uk:["Коробочка солодощів", "Полуничні цукерки та шоколадні сердечка."],en:["Box of sweets", "Strawberry candies and chocolate hearts."],ja:["お菓子の箱", "いちごのキャンディーとハートのチョコレート。"]}],
-['y-santa-finger',{ru:["Сувенир от Санты","Хе-хе~ Я тренировалась метать ножи и случайно попала в Санту. Честно-честно, я не вру! Он оказался не в том месте и не в то время. Но Новый год же нельзя отменять из-за такой мелочи, правда? Я позаимствовала его костюм и сама развезла подарки. А это — маленький сувенир с того вечера. Я сохранила его специально для тебя, дорогой~ 💗"],uk:["Сувенір від Санти","Хе-хе~ Я тренувалася метати ножі й випадково влучила в Санту. Чесно-чесно, я не брешу! Він просто опинився не в тому місці й не в той час. Але ж не скасовувати Новий рік через таку дрібницю, правда? Я позичила його костюм і сама розвезла подарунки. А це — маленький сувенір із того вечора. Я зберегла його спеціально для тебе, любий~ 💗"],en:["A Little Souvenir from Santa","Hehe~ I was practising my knife throwing and accidentally hit Santa. I promise, I’m telling the truth! He was simply in the wrong place at the wrong time. But we couldn’t cancel New Year over a tiny mishap, could we? So I borrowed his outfit and delivered the presents myself. And this is a little souvenir from that evening. I saved it especially for you, dear~ 💗"],ja:["サンタさんからの小さなお土産","えへへ〜、ナイフ投げの練習をしていたら、うっかりサンタさんに当たっちゃったの。ほんとうだよ、嘘じゃないよ！サンタさんがたまたま悪い場所にいただけなの。だからって新年を中止にはできないでしょ？それで衣装をちょっと借りて、私がみんなにプレゼントを届けたんだ。これはその夜の小さなお土産。あなたのために取っておいたんだよ〜💗"]},"gift-y-santa-finger.webp"]];
+['y-santa-finger',{ru:["Сувенир от Санты","Хе-хе~ Я тренировалась метать ножи и случайно попала в Санту. Честно-честно, я не вру! Он оказался не в том месте и не в то время. Но Новый год же нельзя отменять из-за такой мелочи, правда? Я позаимствовала его костюм и сама развезла подарки. А это — маленький сувенир с того вечера. Я сохранила его специально для тебя, дорогой~ 💗"],uk:["Сувенір від Санти","Хе-хе~ Я тренувалася метати ножі й випадково влучила в Санту. Чесно-чесно, я не брешу! Він просто опинився не в тому місці й не в той час. Але ж не скасовувати Новий рік через таку дрібницю, правда? Я позичила його костюм і сама розвезла подарунки. А це — маленький сувенір із того вечора. Я зберегла його спеціально для тебе, любий~ 💗"],en:["A Little Souvenir from Santa","Hehe~ I was practising my knife throwing and accidentally hit Santa. I promise, I’m telling the truth! He was simply in the wrong place at the wrong time. But we couldn’t cancel New Year over a tiny mishap, could we? So I borrowed his outfit and delivered the presents myself. And this is a little souvenir from that evening. I saved it especially for you, dear~ 💗"],ja:["サンタさんからの小さなお土産","えへへ〜、ナイフ投げの練習をしていたら、うっかりサンタさんに当たっちゃったの。ほんとうだよ、嘘じゃないよ！サンタさんがたまたま悪い場所にいただけなの。だからって新年を中止にはできないでしょ？それで衣装をちょっと借りて、私がみんなにプレゼントを届けたんだ。これはその夜の小さなお土産。あなたのために取っておいたんだよ〜💗"]},"yuno-santa-card.png"]];
 
 let currentLang='ru',textHandler=null,audioFailureHandler=null;
 let bag=[];
@@ -118,7 +118,7 @@ function revealGift(id,lang=currentLang,collect=false,onCollected=null){
     if(collect)add(id);
     if(onCollected)onCollected();
     o.innerHTML='';
-    const img=document.createElement('img');img.src=giftImage(id);img.alt=info[0];
+    const img=document.createElement('img');img.src=giftImage(id);img.alt=info[0];if(id==='y-santa-finger')img.className='yuno-gift-art';
     img.onerror=()=>{img.remove();const fallback=document.createElement('div');fallback.className='gift-image-fallback';fallback.textContent='🎁';o.prepend(fallback)};
     const card=document.createElement('div');card.className='card';
     const title=document.createElement('b');title.textContent=info[0];
@@ -138,6 +138,11 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #shelf button,#all button{border:0;background:none;padding:0;cursor:pointer}
 #shelf button{position:fixed;z-index:1;filter:drop-shadow(0 4px 4px #000a)}
 #shelf img,#all img{width:100%;height:100%;object-fit:contain}
+#shelf img.yuno-gift-art,#all img.yuno-gift-art{object-fit:cover;object-position:left center}
+#gf>img.yuno-gift-art{width:min(76vw,380px);height:min(76vw,380px);max-width:min(76vw,380px);max-height:min(76vw,380px);aspect-ratio:1;object-fit:cover;object-position:left center}
+#gift-reset{position:fixed;z-index:12;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:42px;height:42px;border:1px solid #d9c7ef88;border-radius:50%;background:#211934b8;color:#f4eaff;font-size:19px;cursor:pointer;box-shadow:0 3px 12px #0007;opacity:.72;transition:opacity .18s,background .18s}
+#gift-reset:hover{opacity:1;background:#493264}
+#gift-reset:focus-visible{outline:2px solid #f4eaff;outline-offset:3px}
 #shelf .more{background:#ffd25e;border-radius:50%;font:bold 14px Georgia,serif;color:#4a2b18}
 #all,#big{position:fixed;inset:0;z-index:6;background:#0b0d22ee;display:flex;flex-wrap:wrap;gap:14px;align-content:safe center;justify-content:center;overflow:auto;padding:20px;box-sizing:border-box}
 #all button{width:90px;height:90px}
@@ -151,11 +156,38 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 @media(max-width:650px){#big .gift-detail{flex-direction:column;gap:8px;overflow:auto}#big img{max-width:72vw;max-height:38vh}}
 </style>`);
 sh.id='shelf';
+const resetButton=document.createElement('button');
+resetButton.id='gift-reset';
+resetButton.type='button';
+resetButton.textContent='▤';
+resetButton.title='Сбросить подарки под ёлкой';
+resetButton.setAttribute('aria-label','Сбросить все полученные подарки');
+resetButton.onclick=()=>{
+  const prompts={
+    ru:'Удалить все подарки под ёлкой? Их можно будет получить заново.',
+    uk:'Видалити всі подарунки під ялинкою? Їх можна буде отримати знову.',
+    en:'Remove all gifts under the tree? You can collect them again.',
+    ja:'ツリーの下のプレゼントをすべてリセットしますか？もう一度受け取れます。'
+  };
+  if(!confirm(prompts[currentLang]||prompts.ru))return;
+  bag=[];
+  pending={};
+  try{
+    localStorage.setItem('bag','[]');
+    localStorage.removeItem('giftPending');
+    localStorage.removeItem('yunoSantaGiftClaimed');
+  }catch(e){}
+  document.getElementById('gf')?.remove();
+  document.getElementById('all')?.remove();
+  document.getElementById('big')?.remove();
+  draw();
+};
+document.body.append(resetButton);
 function view(id){
   if(!find(id))return;
   revealGift(id,currentLang,false);
 }
-function item(id){const b=document.createElement('button'),g=find(id)[1].ru[0];b.title=g;b.innerHTML=`<img src="${giftImage(id)}" alt="${g}">`;b.onclick=()=>view(id);return b}
+function item(id){const b=document.createElement('button'),g=find(id)[1].ru[0];b.title=g;b.innerHTML=`<img class="${id==='y-santa-finger'?'yuno-gift-art':''}" src="${giftImage(id)}" alt="${g}">`;b.onclick=()=>view(id);return b}
 function all(){const o=document.createElement('div');o.id='all';o.onclick=e=>{if(e.target===o)o.remove()};o.append(...bag.map(item));document.body.append(o)}
 function draw(){
   sh.textContent='';
