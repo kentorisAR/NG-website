@@ -47,7 +47,16 @@ const Y=[
 
 let currentLang='ru',textHandler=null,audioFailureHandler=null;
 let bag=[];
-try{const saved=JSON.parse(localStorage.getItem('bag'));bag=Array.isArray(saved)?saved.filter(id=>typeof id==='string'):[]}catch(e){}
+try{
+  const saved=JSON.parse(localStorage.getItem('bag'));
+  bag=Array.isArray(saved)?saved.filter(id=>typeof id==='string'): [];
+  let greetingDone=false;
+  try{greetingDone=sessionStorage.getItem('yunoGreetingComplete')==='1'}catch(e){}
+  if(!greetingDone&&bag.includes('y-santa-finger')){
+    bag=bag.filter(id=>id!=='y-santa-finger');
+    localStorage.setItem('bag',JSON.stringify(bag));
+  }
+}catch(e){}
 let pending={};
 try{const saved=JSON.parse(localStorage.getItem('giftPending'));if(saved&&typeof saved==='object'&&!Array.isArray(saved))pending=saved}catch(e){}
 function savePending(){try{localStorage.setItem('giftPending',JSON.stringify(pending))}catch(e){}}
