@@ -64,17 +64,18 @@ function savePending(){try{localStorage.setItem('giftPending',JSON.stringify(pen
 document.head.insertAdjacentHTML('beforeend',`<style>
 #bk .gb{margin-left:auto;background:linear-gradient(#ffdf8a,#f3a93c);animation:pulse 1.4s infinite}
 @keyframes pulse{50%{transform:scale(1.07);box-shadow:0 0 18px #ffb83c}}
-#gf{position:fixed;inset:0;z-index:50;background:#0b0d22ee;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:22px 16px;overflow:auto;box-sizing:border-box;text-align:center}
+#gf{position:fixed;inset:0;z-index:50;background:#0b0d22ee;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:12px;padding:20px;overflow:auto;box-sizing:border-box;text-align:center}
 #gbox{position:relative;width:180px;height:150px;margin-top:80px;animation:shake .4s 4}
 #gbox i{position:absolute;bottom:0;left:10px;width:160px;height:115px;background:linear-gradient(90deg,#d63a57 43%,#ffd25e 43% 57%,#a3203f 57%);border-radius:8px}
 #gbox b{position:absolute;top:8px;left:0;width:180px;height:36px;background:linear-gradient(90deg,#ee5470 43%,#ffe08a 43% 57%,#c22e50 57%);border-radius:8px}
 #gbox b::before{content:'🎀';position:absolute;top:-38px;left:64px;font-size:44px}
 #gbox.open b{transition:.6s;transform:translate(90px,-190px) rotate(55deg);opacity:0}
 @keyframes shake{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
-#gf>img{display:block;width:auto;height:auto;max-width:min(82vw,440px);max-height:42vh;object-fit:contain;animation:pop .7s cubic-bezier(.2,1.6,.4,1);filter:drop-shadow(0 0 28px #ffd98a)}
-#gf .gift-image-fallback{font-size:100px;line-height:1.2}
+#gf>img{max-width:min(80vw,380px);max-height:46vh;object-fit:contain;animation:pop .7s cubic-bezier(.2,1.6,.4,1);filter:drop-shadow(0 0 28px #ffd98a)}
 @keyframes pop{from{transform:scale(0) rotate(-20deg)}}
-#gf div.card{width:min(720px,92vw);max-width:720px;max-height:42vh;overflow:auto;background:#fff6e0;border-radius:14px;padding:14px 20px;line-height:1.5;box-sizing:border-box;color:#4a2b18}#gf .card p{white-space:pre-wrap;margin:10px 0 14px}#gf .card button{font:inherit;color:#4a2b18;background:#f6e3b8;border:2px solid #b98a45;border-radius:10px;padding:7px 16px;cursor:pointer}
+#gf div.card{max-width:520px;background:#fff6e0;border-radius:14px;padding:14px 20px;line-height:1.5;color:#4a2b18}
+#gf .card p{white-space:pre-wrap;margin:10px 0 14px}
+#gf .card button{font:inherit;color:#4a2b18;background:#f6e3b8;border:2px solid #b98a45;border-radius:10px;padding:7px 16px;cursor:pointer}
 .sp{position:fixed;left:50%;top:40%;font-size:22px;color:#ffd25e;pointer-events:none;animation:fly 1.2s ease-out forwards}
 @keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(200deg);opacity:0}}
 </style>`);

@@ -162,7 +162,7 @@ c.addEventListener('click',event=>{
  if($('bk').classList.contains('on')||$('yuno-secret').classList.contains('on')||!yunoGreetingUnlocked)return;
  const px=(event.clientX-OX)/S,py=(event.clientY-OY)/S;
  // Узкая зона строго по контуру обычной фиолетовой коробки.
- const giftBox=px>=268&&px<=392&&py>=650&&py<=748;
+ const giftBox=px>=275&&px<=355&&py>=652&&py<=744;
  if(giftBox)showYunoSecret();
 });
 
