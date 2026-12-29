@@ -105,6 +105,7 @@ function open(lang,who){
 const find=id=>[...G,...A,...H,...K,...P,...Y].find(g=>g[0]===id);
 const giftImage=id=>{const entry=find(id);const filename=entry?.[2]||`gift-${id}.png`;return dir(id)+encodeURI(filename)};
 function revealGift(id,lang=currentLang,collect=false,onCollected=null){
+  clearTimeout(revealTimer);clearTimeout(lidTimer);
   const entry=find(id);if(!entry)return;
   const info=entry[1][lang]||entry[1].ru;
   const messages={ru:'Закрыть',uk:'Закрити',en:'Close',ja:'閉じる'};
