@@ -43,7 +43,7 @@ const Y=[
 ['y-keys',{ru:["Парные брелоки-сердечки", "Два маленьких брелока, символизирующих особенную связь."],uk:["Парні брелоки-сердечка", "Два маленькі брелоки, що символізують особливий звʼязок."],en:["Matching heart keychains", "Two little keychains that stand for a special bond."],ja:["おそろいのハートキーホルダー", "特別なつながりを表す二つの小さなキーホルダー。"]}],
 ['y-umbrella',{ru:["Красный зонтик", "Чтобы никакой дождь не испортил твои прогулки."],uk:["Червона парасолька", "Щоб жоден дощ не зіпсував твої прогулянки."],en:["Red umbrella", "So that no rain can spoil your walks."],ja:["赤い傘", "雨でお散歩が台なしにならないように。"]}],
 ['y-sweets',{ru:["Коробочка сладостей", "Клубничные конфеты и шоколадные сердечки."],uk:["Коробочка солодощів", "Полуничні цукерки та шоколадні сердечка."],en:["Box of sweets", "Strawberry candies and chocolate hearts."],ja:["お菓子の箱", "いちごのキャンディーとハートのチョコレート。"]}],
-['y-santa-finger',{ru:["Сувенир от Санты","Хе-хе~ Я тренировалась метать ножи и случайно попала в Санту. Честно-честно, я не вру! Он оказался не в том месте и не в то время. Но Новый год же нельзя отменять из-за такой мелочи, правда? Я позаимствовала его костюм и сама развезла подарки. А это — маленький сувенир с того вечера. Я сохранила его специально для тебя, дорогой~ 💗"],uk:["Сувенір від Санти","Хе-хе~ Я тренувалася метати ножі й випадково влучила в Санту. Чесно-чесно, я не брешу! Він просто опинився не в тому місці й не в той час. Але ж не скасовувати Новий рік через таку дрібницю, правда? Я позичила його костюм і сама розвезла подарунки. А це — маленький сувенір із того вечора. Я зберегла його спеціально для тебе, любий~ 💗"],en:["A Little Souvenir from Santa","Hehe~ I was practising my knife throwing and accidentally hit Santa. I promise, I’m telling the truth! He was simply in the wrong place at the wrong time. But we couldn’t cancel New Year over a tiny mishap, could we? So I borrowed his outfit and delivered the presents myself. And this is a little souvenir from that evening. I saved it especially for you, dear~ 💗"],ja:["サンタさんからの小さなお土産","えへへ〜、ナイフ投げの練習をしていたら、うっかりサンタさんに当たっちゃったの。ほんとうだよ、嘘じゃないよ！サンタさんがたまたま悪い場所にいただけなの。だからって新年を中止にはできないでしょ？それで衣装をちょっと借りて、私がみんなにプレゼントを届けたんだ。これはその夜の小さなお土産。あなたのために取っておいたんだよ〜💗"]},"yuno-santa-card.png"]];
+['y-santa-finger',{ru:["Сувенир от Санты","Хе-хе~ Я тренировалась метать ножи и случайно попала в Санту. Честно-честно, я не вру! Он оказался не в том месте и не в то время. Но Новый год же нельзя отменять из-за такой мелочи, правда? Я позаимствовала его костюм и сама развезла подарки. А это — маленький сувенир с того вечера. Я сохранила его специально для тебя, дорогой~ 💗"],uk:["Сувенір від Санти","Хе-хе~ Я тренувалася метати ножі й випадково влучила в Санту. Чесно-чесно, я не брешу! Він просто опинився не в тому місці й не в той час. Але ж не скасовувати Новий рік через таку дрібницю, правда? Я позичила його костюм і сама розвезла подарунки. А це — маленький сувенір із того вечора. Я зберегла його спеціально для тебе, любий~ 💗"],en:["A Little Souvenir from Santa","Hehe~ I was practising my knife throwing and accidentally hit Santa. I promise, I’m telling the truth! He was simply in the wrong place at the wrong time. But we couldn’t cancel New Year over a tiny mishap, could we? So I borrowed his outfit and delivered the presents myself. And this is a little souvenir from that evening. I saved it especially for you, dear~ 💗"],ja:["サンタさんからの小さなお土産","えへへ〜、ナイフ投げの練習をしていたら、うっかりサンタさんに当たっちゃったの。ほんとうだよ、嘘じゃないよ！サンタさんがたまたま悪い場所にいただけなの。だからって新年を中止にはできないでしょ？それで衣装をちょっと借りて、私がみんなにプレゼントを届けたんだ。これはその夜の小さなお土産。あなたのために取っておいたんだよ〜💗"]},"yuno-santa-gift-transparent.png"]];
 
 let currentLang='ru',textHandler=null,audioFailureHandler=null;
 let bag=[];
@@ -76,6 +76,13 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #gf div.card{max-width:520px;background:#fff6e0;border-radius:14px;padding:14px 20px;line-height:1.5;color:#4a2b18}
 #gf .card p{white-space:pre-wrap;margin:10px 0 14px}
 #gf .card button{font:inherit;color:#4a2b18;background:#f6e3b8;border:2px solid #b98a45;border-radius:10px;padding:7px 16px;cursor:pointer}
+#gf.yuno-reveal{gap:10px;background:radial-gradient(ellipse at 50% 40%,#302052aa 0%,#090b20f2 72%);padding:24px}
+#gf.yuno-reveal>img{width:min(62vw,520px);max-width:80vw;max-height:55vh;object-fit:contain;filter:drop-shadow(0 10px 28px #b78aff77)}
+#gf.yuno-reveal .card{max-width:min(780px,90vw);padding:0;background:transparent;border:0;border-radius:0;color:#fff1ff;line-height:1.65;text-shadow:0 2px 3px #17052d,0 0 14px #bd83ff;font-family:'Palatino Linotype','Book Antiqua',Georgia,serif}
+#gf.yuno-reveal .card b{display:block;font-family:'Palatino Linotype','Book Antiqua',Georgia,serif;font-size:clamp(22px,3vw,34px);font-weight:700;letter-spacing:.04em;color:#ffe3a8;text-shadow:0 2px 3px #32134c,0 0 18px #d9a4ff}
+#gf.yuno-reveal .card p{font-size:clamp(16px,1.8vw,21px);margin:10px 0 12px;white-space:pre-wrap}
+#gf.yuno-reveal .card button{font-family:inherit;font-size:17px;color:#fff1ff;background:linear-gradient(135deg,#6f35a7aa,#32145faa);border:1px solid #e3baff;border-radius:24px;padding:8px 24px;box-shadow:0 0 16px #b879ff66}
+#gf.yuno-reveal .card button:hover{background:linear-gradient(135deg,#9a5bd0,#55217e)}
 .sp{position:fixed;left:50%;top:40%;font-size:22px;color:#ffd25e;pointer-events:none;animation:fly 1.2s ease-out forwards}
 @keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(200deg);opacity:0}}
 </style>`);
@@ -112,7 +119,7 @@ function revealGift(id,lang=currentLang,collect=false,onCollected=null){
   const messages={ru:'Закрыть',uk:'Закрити',en:'Close',ja:'閉じる'};
   document.getElementById('gf')?.remove();
   document.getElementById('big')?.remove();
-  const o=document.createElement('div');o.id='gf';
+  const o=document.createElement('div');o.id='gf';if(id==='y-santa-finger')o.classList.add('yuno-reveal');
   const show=()=>{
     if(!o.isConnected)return;
     if(collect)add(id);
