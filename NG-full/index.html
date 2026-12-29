@@ -33,7 +33,7 @@ let W,H,S,OX,OY;
 function size(){const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;S=Math.min(W/1150,H/800);OX=(W-1200*S)/2;OY=(H-800*S)*.65;x.d=d}
 addEventListener('resize',size);size();
 const P=Math.PI*2;
-const yunoGiftArt=new Image();yunoGiftArt.src='Yuno-06/gift-y-santa-finger.webp';
+
 const lg=(a,b,d,e,...s)=>{const g=x.createLinearGradient(a,b,d,e);s.forEach((v,i)=>g.addColorStop(i/(s.length-1),v));return g};
 const el=(a,b,rx,ry,f,r=0)=>{x.fillStyle=f;x.beginPath();x.ellipse(a,b,rx,ry,r,0,P);x.fill()};
 const rr=(a,b,w,h,r,f)=>{x.fillStyle=f;x.beginPath();x.roundRect(a,b,w,h,r);x.fill()};
@@ -149,11 +149,30 @@ function book(t){
   line('M488 752l36 8M488 764l36 8M546 760l36-8M546 772l36-8','#b98a45',2);
 }
 function drawYunoGift(){
-  if(!yunoGiftArt.complete||!yunoGiftArt.naturalWidth)return;
-  const maxW=126,maxH=88,scale=Math.min(maxW/yunoGiftArt.naturalWidth,maxH/yunoGiftArt.naturalHeight);
-  const w=yunoGiftArt.naturalWidth*scale,h=yunoGiftArt.naturalHeight*scale;
-  x.save();x.shadowColor='#12091b';x.shadowBlur=10;x.shadowOffsetY=4;
-  x.drawImage(yunoGiftArt,342-w/2,700-h/2,w,h);x.restore();
+  // Отдельная заметная коробка Юно: рисуется в Canvas, поэтому не зависит от загрузки PNG/WebP.
+  x.save();
+  x.shadowColor='#160b25';x.shadowBlur=12;x.shadowOffsetY=5;
+  el(342,744,67,10,'#0005');
+  // Корпус коробки
+  path('M292 682L342 696L392 682L386 744L298 744Z',lg(292,0,392,0,'#a96be0','#55218b'));
+  path('M292 682L342 696V744H298Z','#7136ad');
+  path('M342 696L392 682L386 744H342Z','#9b55d0');
+  // Лента на корпусе
+  path('M334 691L350 691V744H334Z','#ffe39a');
+  // Крышка
+  path('M280 666L342 650L404 666L342 685Z',lg(280,0,404,0,'#d7a0ff','#8d43c5'));
+  path('M280 666L342 685V696L280 677Z','#8a45c0');
+  path('M342 685L404 666V677L342 696Z','#b66be4');
+  path('M334 654L350 654V691H334Z','#ffe6a4');
+  // Белая меховая манжета и маленький палец, выглядывающий из коробки
+  rr(333,640,19,31,9,'#f0a0a8');
+  el(342,641,9,7,'#f7b4ba');
+  rr(328,665,29,10,5,'#fff0df');
+  // Бантик
+  el(322,653,18,9,'#f4c5ff',-.35);
+  el(362,653,18,9,'#f4c5ff',.35);
+  el(342,656,9,8,'#ffe5a0');
+  x.restore();
 }
 function draw(ms){
   const t=ms/1000;
