@@ -64,16 +64,17 @@ function savePending(){try{localStorage.setItem('giftPending',JSON.stringify(pen
 document.head.insertAdjacentHTML('beforeend',`<style>
 #bk .gb{margin-left:auto;background:linear-gradient(#ffdf8a,#f3a93c);animation:pulse 1.4s infinite}
 @keyframes pulse{50%{transform:scale(1.07);box-shadow:0 0 18px #ffb83c}}
-#gf{position:fixed;inset:0;z-index:5;background:#0b0d22ee;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:12px;padding:20px;overflow:auto;box-sizing:border-box;text-align:center}
+#gf{position:fixed;inset:0;z-index:50;background:#0b0d22ee;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:22px 16px;overflow:auto;box-sizing:border-box;text-align:center}
 #gbox{position:relative;width:180px;height:150px;margin-top:80px;animation:shake .4s 4}
 #gbox i{position:absolute;bottom:0;left:10px;width:160px;height:115px;background:linear-gradient(90deg,#d63a57 43%,#ffd25e 43% 57%,#a3203f 57%);border-radius:8px}
 #gbox b{position:absolute;top:8px;left:0;width:180px;height:36px;background:linear-gradient(90deg,#ee5470 43%,#ffe08a 43% 57%,#c22e50 57%);border-radius:8px}
 #gbox b::before{content:'🎀';position:absolute;top:-38px;left:64px;font-size:44px}
 #gbox.open b{transition:.6s;transform:translate(90px,-190px) rotate(55deg);opacity:0}
 @keyframes shake{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
-#gf img{max-width:min(80vw,380px);max-height:46vh;animation:pop .7s cubic-bezier(.2,1.6,.4,1);filter:drop-shadow(0 0 28px #ffd98a)}
+#gf>img{display:block;width:auto;height:auto;max-width:min(82vw,440px);max-height:42vh;object-fit:contain;animation:pop .7s cubic-bezier(.2,1.6,.4,1);filter:drop-shadow(0 0 28px #ffd98a)}
+#gf .gift-image-fallback{font-size:100px;line-height:1.2}
 @keyframes pop{from{transform:scale(0) rotate(-20deg)}}
-#gf div.card{max-width:520px;background:#fff6e0;border-radius:14px;padding:14px 20px;line-height:1.5}
+#gf div.card{width:min(720px,92vw);max-width:720px;max-height:42vh;overflow:auto;background:#fff6e0;border-radius:14px;padding:14px 20px;line-height:1.5;box-sizing:border-box;color:#4a2b18}#gf .card p{white-space:pre-wrap;margin:10px 0 14px}#gf .card button{font:inherit;color:#4a2b18;background:#f6e3b8;border:2px solid #b98a45;border-radius:10px;padding:7px 16px;cursor:pointer}
 .sp{position:fixed;left:50%;top:40%;font-size:22px;color:#ffd25e;pointer-events:none;animation:fly 1.2s ease-out forwards}
 @keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(200deg);opacity:0}}
 </style>`);
@@ -88,47 +89,48 @@ function open(lang,who){
     ja:{done:'このキャラクターからのプレゼントは全部集めたよ！ほかの友達にも会いに行ってね。',close:'閉じる'}
   };
   if(!set)return;
-  clearTimeout(revealTimer);clearTimeout(lidTimer);
-  document.getElementById('gf')?.remove();
-  let id=pending[who];
-  let entry=set.find(g=>g[0]===id&&!bag.includes(id));
-  if(!entry){
-    const available=set.filter(g=>!bag.includes(g[0]));
-    if(!available.length){
-      const o=document.createElement('div');o.id='gf';
-      o.innerHTML=`<div class="card"><b>${messages[lang].done}</b><p><button>${messages[lang].close}</button></p></div>`;
-      o.querySelector('button').onclick=()=>o.remove();
-      document.getElementById('bk').append(o);
-      return;
-    }
-    entry=available[Math.floor(Math.random()*available.length)];
-    id=entry[0];pending[who]=id;savePending();
+  const available=set.filter(g=>!bag.includes(g[0]));
+  if(!available.length){
+    document.getElementById('gf')?.remove();
+    const o=document.createElement('div');o.id='gf';
+    o.innerHTML=`<div class="card"><b>${messages[lang].done}</b><p><button>${messages[lang].close}</button></p></div>`;
+    o.querySelector('button').onclick=()=>o.remove();
+    document.body.append(o);
+    return;
   }
-  const [name,description]=entry[1][lang]||entry[1].ru;
+  let id=pending[who];
+  if(!available.some(g=>g[0]===id)){id=available[Math.floor(Math.random()*available.length)][0];pending[who]=id;savePending()}
+  revealGift(id,lang,true,()=>{delete pending[who];savePending()});
+}
+const find=id=>[...G,...A,...H,...K,...P,...Y].find(g=>g[0]===id);
+const giftImage=id=>{const entry=find(id);const filename=entry?.[2]||`gift-${id}.png`;return dir(id)+encodeURI(filename)};
+function revealGift(id,lang=currentLang,collect=false,onCollected=null){
+  const entry=find(id);if(!entry)return;
+  const info=entry[1][lang]||entry[1].ru;
+  const messages={ru:'Закрыть',uk:'Закрити',en:'Close',ja:'閉じる'};
+  document.getElementById('gf')?.remove();
+  document.getElementById('big')?.remove();
   const o=document.createElement('div');o.id='gf';
   const show=()=>{
     if(!o.isConnected)return;
-    add(id);
-    delete pending[who];savePending();
-    o.innerHTML=`<img src="${giftImage(id)}" alt=""><div class="card"><b></b><p></p><button>${messages[lang].close}</button></div>`;
-    const img=o.querySelector('img');img.alt=name;img.onerror=()=>img.remove();
-    o.querySelector('.card b').textContent=name;
-    o.querySelector('.card p').textContent=description;
-    o.querySelector('button').onclick=()=>o.remove();
-    for(let i=0;i<18;i++){
-      const s=document.createElement('span');s.className='sp';s.textContent=i%2?'✦':'❄';
-      s.style.setProperty('--x',Math.cos(i)*(120+i*6)+'px');
-      s.style.setProperty('--y',Math.sin(i)*(120+i*6)+'px');o.append(s);
-    }
+    if(collect)add(id);
+    if(onCollected)onCollected();
+    o.innerHTML='';
+    const img=document.createElement('img');img.src=giftImage(id);img.alt=info[0];
+    img.onerror=()=>{img.remove();const fallback=document.createElement('div');fallback.className='gift-image-fallback';fallback.textContent='🎁';o.prepend(fallback)};
+    const card=document.createElement('div');card.className='card';
+    const title=document.createElement('b');title.textContent=info[0];
+    const desc=document.createElement('p');desc.textContent=info[1];
+    const close=document.createElement('button');close.textContent=messages[lang]||messages.ru;close.onclick=()=>o.remove();
+    card.append(title,desc,close);o.append(img,card);
+    for(let i=0;i<18;i++){const spark=document.createElement('span');spark.className='sp';spark.textContent=i%2?'✦':'❄';spark.style.setProperty('--x',Math.cos(i)*(120+i*6)+'px');spark.style.setProperty('--y',Math.sin(i)*(120+i*6)+'px');o.append(spark)}
   };
-  document.getElementById('bk').append(o);
+  document.body.append(o);
   o.innerHTML='<div id="gbox"><i></i><b></b></div>';
   lidTimer=setTimeout(()=>o.querySelector('#gbox')?.classList.add('open'),700);
   revealTimer=setTimeout(show,1150);
+  o.addEventListener('click',e=>{if(e.target===o)o.remove()});
 }
-
-const find=id=>[...G,...A,...H,...K,...P,...Y].find(g=>g[0]===id);
-const giftImage=id=>{const entry=find(id);const filename=entry?.[2]||`gift-${id}.png`;return dir(id)+encodeURI(filename)};
 const sh=document.createElement('div');document.body.append(sh);
 document.head.insertAdjacentHTML('beforeend',`<style>
 #shelf button,#all button{border:0;background:none;padding:0;cursor:pointer}
@@ -148,34 +150,14 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 </style>`);
 sh.id='shelf';
 function view(id){
-  const entry=find(id);if(!entry)return;
-  const info=entry[1][currentLang]||entry[1].ru;
-  const owner=id.startsWith('y-')?6:id.startsWith('h-')?3:id.startsWith('a-')?2:id.startsWith('k-')?4:id.startsWith('p-')?5:1;
-  const names={
-    ru:{1:'Наначи',2:'Асуна',3:'Хината',4:'Кирито',5:'Пикачу',6:'Юно',from:'Подарок от'},
-    uk:{1:'Наначі',2:'Асуна',3:'Хіната',4:'Кіріто',5:'Пікачу',6:'Юно',from:'Подарунок від'},
-    en:{1:'Nanachi',2:'Asuna',3:'Hinata',4:'Kirito',5:'Pikachu',6:'Yuno',from:'Gift from'},
-    ja:{1:'ナナチ',2:'アスナ',3:'ヒナタ',4:'キリト',5:'ピカチュウ',6:'ユノ',from:'プレゼントをくれた人'}
-  };
-  const labels={ru:'Закрыть',uk:'Закрити',en:'Close',ja:'閉じる'};
-  const o=document.createElement('div');o.id='big';
-  const card=document.createElement('div');card.className='gift-detail';
-  const img=document.createElement('img');img.src=giftImage(id);img.alt=info[0];
-  const body=document.createElement('div');body.className='gift-copy';
-  const title=document.createElement('b');title.textContent=info[0];
-  const desc=document.createElement('p');desc.textContent=info[1];
-  const giver=document.createElement('small');giver.textContent=`${names[currentLang].from}: ${names[currentLang][owner]}`;
-  const close=document.createElement('button');close.textContent=labels[currentLang];
-  close.onclick=()=>o.remove();
-  body.append(title,desc,giver,close);card.append(img,body);o.append(card);
-  o.onclick=e=>{if(e.target===o)o.remove()};
-  document.body.append(o);
+  if(!find(id))return;
+  revealGift(id,currentLang,false);
 }
 function item(id){const b=document.createElement('button'),g=find(id)[1].ru[0];b.title=g;b.innerHTML=`<img src="${giftImage(id)}" alt="${g}">`;b.onclick=()=>view(id);return b}
 function all(){const o=document.createElement('div');o.id='all';o.onclick=e=>{if(e.target===o)o.remove()};o.append(...bag.map(item));document.body.append(o)}
 function draw(){
   sh.textContent='';
-  const put=(b,i)=>{Object.assign(b.style,{left:OX+(40+(i%5)*84)*S+'px',top:OY+(i<5?738:668)*S+'px',width:68*S+'px',height:60*S+'px'});sh.append(b)};
+  const put=(b,i)=>{Object.assign(b.style,{left:OX+(52+(i%5)*84)*S+'px',top:OY+(i<5?746:676)*S+'px',width:44*S+'px',height:44*S+'px'});sh.append(b)};
   bag.slice(-8).forEach((id,i)=>put(item(id),i));
   if(bag.length>8){const m=document.createElement('button');m.className='more';m.textContent='+'+(bag.length-8);m.onclick=all;put(m,8)}
 }
@@ -189,7 +171,7 @@ window.showSecretYunoGift=()=>{
   try{unlocked=sessionStorage.getItem('yunoGreetingComplete')==='1'}catch(e){}
   if(!unlocked)return;
   try{localStorage.setItem('yunoSantaGiftClaimed','1')}catch(e){}
-  add('y-santa-finger');view('y-santa-finger');
+  add('y-santa-finger');revealGift('y-santa-finger',currentLang,false);
 };
 window.giftHook=(lang,v,page,who)=>{
   currentLang=lang;
