@@ -132,11 +132,11 @@ try{yunoGreetingUnlocked=sessionStorage.getItem('yunoGreetingComplete')==='1'}ca
 document.head.insertAdjacentHTML('beforeend',`<style>
 #yuno-secret{position:fixed;inset:0;z-index:30;display:none;place-items:center;background:#100b1dcc;padding:18px;box-sizing:border-box}
 #yuno-secret.on{display:grid}
-#yuno-secret-card{position:relative;width:min(94vw,1000px);max-height:92vh;display:flex;align-items:center;justify-content:center}
-#yuno-secret-card img{display:block;width:100%;height:auto;max-height:92vh;object-fit:contain;filter:drop-shadow(0 18px 42px #0009);pointer-events:none}
-#yuno-secret-open{position:absolute;z-index:4;left:58%;top:77%;width:34%;height:17%;display:block;margin:0;padding:0;border:0;border-radius:44px;background:transparent;appearance:none;-webkit-appearance:none;cursor:pointer;pointer-events:auto;touch-action:manipulation}
+#yuno-secret-card{position:relative;width:min(94vw,1000px,184vh);aspect-ratio:2/1;max-height:92vh;display:block;flex:none}
+#yuno-secret-card img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 42px #0009);pointer-events:none}
+#yuno-secret-open{position:absolute;z-index:4;left:60%;top:84%;width:28%;height:12%;display:block;margin:0;padding:0;border:0;border-radius:44px;background:transparent;appearance:none;-webkit-appearance:none;cursor:pointer;pointer-events:auto;touch-action:manipulation}
 #yuno-secret-close{position:absolute;z-index:5;right:-10px;top:-10px;width:38px;height:38px;border:1px solid #e9c9ff;border-radius:50%;background:#54236e;color:white;font-size:24px;line-height:1;cursor:pointer}
-@media(max-width:600px){#yuno-secret-card{width:96vw}#yuno-secret-open{left:56%;top:75%;width:38%;height:20%}#yuno-secret-close{right:0;top:-34px}}
+@media(max-width:600px){#yuno-secret-card{width:96vw}#yuno-secret-open{left:60%;top:84%;width:28%;height:12%}#yuno-secret-close{right:0;top:-34px}}
 </style>`);
 document.body.insertAdjacentHTML('beforeend',`<div id="yuno-secret"><div id="yuno-secret-card"><img src="Yuno-06/yuno-santa-card.png" alt="Новогодняя карточка от Юно"><button id="yuno-secret-open" aria-label="Посмотреть подарок"></button><button id="yuno-secret-close" aria-label="Закрыть">×</button></div></div>`);
 function showYunoSecret(){
@@ -158,7 +158,10 @@ $('yuno-secret').addEventListener('click',e=>{if(e.target.id==='yuno-secret')$('
 c.addEventListener('click',event=>{
  if($('bk').classList.contains('on')||$('yuno-secret').classList.contains('on')||!yunoGreetingUnlocked)return;
  const px=(event.clientX-OX)/S,py=(event.clientY-OY)/S;
- if(px>=275&&px<=410&&py>=650&&py<=740)showYunoSecret();
+ // Хитбокс повторяет силуэт коробки: крышка или корпус. Пол вокруг не кликабелен.
+ const lid=px>=280&&px<=404&&py>=650&&py<=686;
+ const body=px>=292&&px<=392&&py>=682&&py<=744;
+ if(lid||body)showYunoSecret();
 });
 
 })();
