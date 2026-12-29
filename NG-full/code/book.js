@@ -145,7 +145,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .yuno-tap-burst span:nth-child(3n){color:#e6c7ff}
 @keyframes yuno-tap-pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.35)}18%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--distance)),calc(-50% - var(--distance))) scale(.8) rotate(70deg)}}
 </style>`);
-document.body.insertAdjacentHTML('beforeend',`<div id="yuno-secret"><div id="yuno-secret-card"><button id="yuno-secret-close" aria-label="Закрыть">×</button><picture><source srcset="Yuno-06/yuno-santa-card.webp" type="image/webp"><img id="yuno-secret-art" src="Yuno-06/yuno-santa-card.png" alt="Новогоднее послание от Юно" loading="lazy" decoding="async"></picture><button id="yuno-secret-open" aria-label="Посмотреть подарок"></button></div></div>`);
+document.body.insertAdjacentHTML('beforeend',`<div id="yuno-secret"><div id="yuno-secret-card"><button id="yuno-secret-close" aria-label="Закрыть">×</button><img id="yuno-secret-art" src="Yuno-06/yuno-santa-card.png" alt="Новогоднее послание от Юно" loading="lazy" decoding="async"><button id="yuno-secret-open" aria-label="Посмотреть подарок"></button></div></div>`);
 function showYunoSecret(){
  if(!yunoGreetingUnlocked)return;
  $('yuno-secret').classList.add('on');
@@ -163,7 +163,7 @@ $('yuno-secret-open').onclick=()=>{
 };
 $('yuno-secret').addEventListener('click',e=>{if(e.target.id==='yuno-secret')$('yuno-secret').classList.remove('on')});
 let yunoGiftTaps=0;
-try{yunoGiftTaps=Math.max(0,Math.min(26,Number(localStorage.getItem('yunoGiftTaps'))||0))}catch(e){}
+try{localStorage.removeItem('yunoGiftTaps')}catch(e){}
 c.addEventListener('click',event=>{
  if($('bk').classList.contains('on')||$('yuno-secret').classList.contains('on')||!yunoGreetingUnlocked)return;
  const px=(event.clientX-OX)/S,py=(event.clientY-OY)/S;
@@ -171,7 +171,6 @@ c.addEventListener('click',event=>{
  const giftBox=px>=280&&px<=350&&py>=659&&py<=744;
  if(!giftBox)return;
  yunoGiftTaps++;
- try{localStorage.setItem('yunoGiftTaps',String(yunoGiftTaps))}catch(e){}
  const burst=document.createElement('div');burst.className='yuno-tap-burst';burst.style.left=event.clientX+'px';burst.style.top=event.clientY+'px';
  for(let i=0;i<9;i++){const bit=document.createElement('span');bit.textContent=i%3===0?'✦':(i%3===1?'·':'✧');bit.style.setProperty('--angle',(i*40)+'deg');bit.style.setProperty('--distance',(24+(i%3)*10)+'px');burst.append(bit)}
  document.body.append(burst);setTimeout(()=>burst.remove(),720);
