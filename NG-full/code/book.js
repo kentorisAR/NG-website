@@ -161,8 +161,8 @@ $('yuno-secret').addEventListener('click',e=>{if(e.target.id==='yuno-secret')$('
 c.addEventListener('click',event=>{
  if($('bk').classList.contains('on')||$('yuno-secret').classList.contains('on')||!yunoGreetingUnlocked)return;
  const px=(event.clientX-OX)/S,py=(event.clientY-OY)/S;
- // Узкая зона строго по контуру обычной фиолетовой коробки.
- const giftBox=px>=275&&px<=355&&py>=652&&py<=744;
+ // Маленькая скрытая зона вокруг тёмного сердечка на верхнем правом углу коробки.
+ const giftBox=px>=336&&px<=352&&py>=660&&py<=678;
  if(giftBox)showYunoSecret();
 });
 
