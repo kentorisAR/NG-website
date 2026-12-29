@@ -67,6 +67,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .sp{position:fixed;left:50%;top:40%;font-size:22px;color:#ffd25e;pointer-events:none;animation:fly 1.2s ease-out forwards}
 @keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(200deg);opacity:0}}
 </style>`);
+let revealTimer=null,lidTimer=null;
 function open(lang,who){
   const sets={1:G,2:A,3:H,4:K,5:P,6:Y};
   const set=sets[who];
@@ -77,6 +78,8 @@ function open(lang,who){
     ja:{done:'このキャラクターからのプレゼントは全部集めたよ！ほかの友達にも会いに行ってね。',close:'閉じる'}
   };
   if(!set)return;
+  clearTimeout(revealTimer);clearTimeout(lidTimer);
+  document.getElementById('gf')?.remove();
   let id=pending[who];
   let entry=set.find(g=>g[0]===id&&!bag.includes(id));
   if(!entry){
@@ -94,23 +97,24 @@ function open(lang,who){
   const [name,description]=entry[1][lang]||entry[1].ru;
   const o=document.createElement('div');o.id='gf';
   const show=()=>{
+    if(!o.isConnected)return;
     add(id);
     delete pending[who];savePending();
     o.innerHTML=`<img src="${giftImage(id)}" alt=""><div class="card"><b></b><p></p><button>${messages[lang].close}</button></div>`;
-    o.querySelector('img').alt=name;
+    const img=o.querySelector('img');img.alt=name;img.onerror=()=>img.remove();
     o.querySelector('.card b').textContent=name;
     o.querySelector('.card p').textContent=description;
     o.querySelector('button').onclick=()=>o.remove();
-    for(let i=0;i<28;i++){
+    for(let i=0;i<18;i++){
       const s=document.createElement('span');s.className='sp';s.textContent=i%2?'✦':'❄';
-      s.style.setProperty('--x',Math.cos(i)*(150+i*8)+'px');
-      s.style.setProperty('--y',Math.sin(i)*(150+i*8)+'px');o.append(s);
+      s.style.setProperty('--x',Math.cos(i)*(120+i*6)+'px');
+      s.style.setProperty('--y',Math.sin(i)*(120+i*6)+'px');o.append(s);
     }
   };
   document.getElementById('bk').append(o);
   o.innerHTML='<div id="gbox"><i></i><b></b></div>';
-  setTimeout(()=>o.querySelector('#gbox')?.classList.add('open'),1600);
-  setTimeout(()=>{if(o.isConnected)show()},2100);
+  lidTimer=setTimeout(()=>o.querySelector('#gbox')?.classList.add('open'),700);
+  revealTimer=setTimeout(show,1150);
 }
 
 const find=id=>[...G,...A,...H,...K,...P,...Y].find(g=>g[0]===id);
@@ -180,8 +184,12 @@ window.giftHook=(lang,v,page,who)=>{
   const b=document.createElement('button');b.className='gb';b.textContent='🎁 '+U[lang][0];b.hidden=true;
   b.onclick=()=>{v.pause();open(lang,who)};
   page.querySelector('.row').append(b);
-  let textDone=false,audioDone=!page.querySelector('[data-play]');
-  const check=()=>{if(textDone&&audioDone&&b.isConnected)b.hidden=false};
+  let textDone=false,audioDone=!page.querySelector('[data-play]'),completed=false;
+  const check=()=>{
+    if(!textDone||!audioDone||!b.isConnected||completed)return;
+    completed=true;b.hidden=false;
+    window.dispatchEvent(new CustomEvent('greeting:complete',{detail:{who}}));
+  };
   textHandler=e=>{if(e.detail?.who===who){textDone=true;check()}};
   audioFailureHandler=e=>{if(e.detail?.who===who){audioDone=true;check()}};
   window.addEventListener('greeting:text-complete',textHandler);

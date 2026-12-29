@@ -126,12 +126,9 @@ $('bk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)re
   if(d.l){lang=d.l;render()}else if(d.c)flip(+d.c,'normal');else if('back'in d)flip(0,'reverse');else if('play'in d){clearTimeout(wait);speak()}});
 function place(){Object.assign($('open').style,{left:OX+470*S+'px',top:OY+735*S+'px',width:130*S+'px',height:62*S+'px'})}
 addEventListener('resize',place);place();
-const yunoSecretText={
- ru:'Хе-хе~ Ты нашёл мою тайну, дорогой! Я знала, что ты заметишь подарок. Мне хотелось оставить тебе что-то особенное… Только для тебя.\n\nЯ сама всё подготовила и даже проверила, чтобы никто другой не нашёл его раньше. Правда, пришлось немного постараться. Но ради тебя я готова на многое~ 💗\n\nС Новым годом! И помни: я всегда рядом. Ну… почти всегда. ♥',
- uk:'Хе-хе~ Ти знайшов мою таємницю, любий! Я знала, що ти помітиш подарунок. Мені хотілося залишити тобі щось особливе… Лише для тебе.\n\nЯ сама все підготувала й навіть перевірила, щоб ніхто інший не знайшов його раніше. Довелося трохи постаратися. Але заради тебе я на багато що готова~ 💗\n\nЗ Новим роком! І пам’ятай: я завжди поруч. Ну… майже завжди. ♥',
- en:'Hehe~ You found my little secret, dear! I knew you would notice the present. I wanted to leave something special for you… Just for you.\n\nI prepared everything myself and made sure nobody else would find it first. It took a little effort, but I would do a lot for you~ 💗\n\nHappy New Year! And remember: I am always nearby. Well… almost always. ♥',
- ja:'えへへ〜！秘密を見つけたね、あなた！プレゼントに気づいてくれるって信じてたよ。あなたのためだけに、特別なものを残したかったの…💗\n\nぜんぶ私が準備したんだよ。ほかの誰にも先に見つからないように、ちゃんと確認したの。あなたのためなら、これくらい何でもないよ〜\n\nあけましておめでとう！忘れないでね。私はいつもそばにいるよ。ううん…ほとんど、いつも。♥'
-};
+
+let yunoGreetingUnlocked=false;
+try{yunoGreetingUnlocked=sessionStorage.getItem('yunoGreetingComplete')==='1'}catch(e){}
 document.head.insertAdjacentHTML('beforeend',`<style>
 #yuno-secret{position:fixed;inset:0;z-index:30;display:none;place-items:center;background:#100b1dcc;padding:18px;box-sizing:border-box}
 #yuno-secret.on{display:grid}
@@ -143,8 +140,15 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 </style>`);
 document.body.insertAdjacentHTML('beforeend',`<div id="yuno-secret"><div id="yuno-secret-card"><img src="Yuno-06/yuno-santa-card.png" alt="Новогодняя карточка от Юно"><button id="yuno-secret-open" aria-label="Посмотреть подарок"></button><button id="yuno-secret-close" aria-label="Закрыть">×</button></div></div>`);
 function showYunoSecret(){
+ if(!yunoGreetingUnlocked)return;
  $('yuno-secret').classList.add('on');
 }
+window.addEventListener('greeting:complete',e=>{
+ if(e.detail?.who===6){
+  yunoGreetingUnlocked=true;
+  try{sessionStorage.setItem('yunoGreetingComplete','1')}catch(err){}
+ }
+});
 $('yuno-secret-close').onclick=()=> $('yuno-secret').classList.remove('on');
 $('yuno-secret-open').onclick=()=>{
  $('yuno-secret').classList.remove('on');
@@ -152,9 +156,9 @@ $('yuno-secret-open').onclick=()=>{
 };
 $('yuno-secret').addEventListener('click',e=>{if(e.target.id==='yuno-secret')$('yuno-secret').classList.remove('on')});
 c.addEventListener('click',event=>{
- if($('bk').classList.contains('on')||$('yuno-secret').classList.contains('on'))return;
+ if($('bk').classList.contains('on')||$('yuno-secret').classList.contains('on')||!yunoGreetingUnlocked)return;
  const px=(event.clientX-OX)/S,py=(event.clientY-OY)/S;
- if(px>=385&&px<=400&&py>=670&&py<=720)showYunoSecret();
+ if(px>=390&&px<=470&&py>=735&&py<=805)showYunoSecret();
 });
 
 })();
