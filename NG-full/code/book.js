@@ -144,7 +144,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .yuno-tap-burst span:nth-child(3n){color:#e6c7ff}
 @keyframes yuno-tap-pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.35)}18%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--distance)),calc(-50% - var(--distance))) scale(.8) rotate(70deg)}}
 </style>`);
-document.body.insertAdjacentHTML('beforeend',`<div id="yuno-secret"><div id="yuno-secret-card"><button id="yuno-secret-close" aria-label="Закрыть">×</button><img id="yuno-secret-art" src="Yuno-06/yuno-santa-card.png" alt="Новогоднее послание от Юно"><button id="yuno-secret-open" aria-label="Посмотреть подарок"></button></div></div>`);
+document.body.insertAdjacentHTML('beforeend',`<div id="yuno-secret"><div id="yuno-secret-card"><button id="yuno-secret-close" aria-label="Закрыть">×</button><img id="yuno-secret-art" src="Yuno-06/yuno-santa-card.png" alt="Новогоднее послание от Юно" loading="lazy" decoding="async"><button id="yuno-secret-open" aria-label="Посмотреть подарок"></button></div></div>`);
 function showYunoSecret(){
  if(!yunoGreetingUnlocked)return;
  $('yuno-secret').classList.add('on');
