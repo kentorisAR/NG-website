@@ -1,5 +1,5 @@
 (()=>{
-const dir=id=>id.startsWith('y-')?'Yuno-06/':id.startsWith('h-')?'Hinata-03/':id.startsWith('a-')?'Asuna-02/':'nanachi-01/';
+const dir=id=>id.startsWith('y-')?'Yuno-06/':id.startsWith('h-')?'Hinata-03/':id.startsWith('a-')?'Asuna-02/':id.startsWith('k-')?'Kirito-04/':id.startsWith('p-')?'Pikachu-05/':'nanachi-01/';
 const U={ru:['Открыть подарок','Закрыть'],uk:['Відкрити подарунок','Закрити'],en:['Open your gift','Close'],ja:['プレゼントを開ける','閉じる']};
 const G=[
 ['scarf',{ru:['Тёплый шарфик','Ннаа~! Я приготовила его специально для тебя! Надеюсь, он согреет тебя в холодные дни. Береги себя, мяш!'],uk:['Теплий шарфик','Ннаа~! Я приготувала його спеціально для тебе! Сподіваюся, він зігріє тебе в холодні дні. Бережи себе, мʼяш!'],en:['Warm scarf','Nnaa~! I got this ready just for you! I hope it keeps you warm on cold days. Take care of yourself, mya!'],ja:['あったかいマフラー','んなぁ～！お前のために用意したんだぞ！寒い日にあったまれるといいな。体を大事にするんだぞ！']}],
@@ -20,6 +20,22 @@ const H=[
 ['h-amulet',{ru:['Талисман удачи','Возьми этот талисман. Пусть удача всегда будет рядом с тобой. Я верю в тебя!'],uk:['Талісман удачі','Візьми цей талісман. Нехай удача завжди буде поруч із тобою. Я вірю в тебе!'],en:['Lucky charm','Please take this charm. May luck always stay by your side. I believe in you!'],ja:['幸運のお守り','このお守りを受け取ってください。いつも幸運がそばにありますように。あなたを信じています！']}],
 ['h-clip',{ru:['Заколка с цветком','Мне показалось, что этот цветок очень красивый... Пусть он напоминает тебе о тёплых днях.'],uk:['Заколка з квіткою','Мені здалося, що ця квітка дуже гарна... Нехай вона нагадує тобі про теплі дні.'],en:['Flower hair clip','I thought this flower was really pretty... May it remind you of warm days.'],ja:['お花の髪飾り','このお花、とてもきれいだと思って…。あたたかい日を思い出せますように。']}],
 ['h-bunny',{ru:['Белый плюшевый зайчик','Этот зайчик теперь твой. Когда станет грустно, обними его. Ты не один.'],uk:['Білий плюшевий зайчик','Цей зайчик тепер твій. Коли стане сумно, обійми його. Ти не один.'],en:['White plush bunny','This bunny is yours now. Hug it when you feel sad. You are not alone.'],ja:['白いうさぎのぬいぐるみ','このうさぎは今日からあなたのものです。さみしいときは抱きしめてください。一人じゃありません。']}]];
+const K=[
+['k-manna',{ru:["Бутылочка эликсира маны","Небольшой запас маны для следующего приключения. В игре иногда важна не только сила меча, но и немного магии!"],uk:["Пляшечка еліксиру мани","Невеликий запас мани для наступної пригоди. У грі іноді важлива не лише сила меча, а й трохи магії!"],en:["Bottle of mana","A small reserve of mana for your next adventure. Sometimes an adventure needs more than a strong sword — a little magic helps too!"],ja:["マナの小瓶","次の冒険に役立つ、少しのマナだ。冒険では剣の強さだけじゃなく、ちょっとした魔法も大切だからな！"]},"a bottle of manna.png"],
+['k-history',{ru:["Книга истории","Книга о событиях и приключениях прошлого. Кирито решил, что некоторые истории стоит сохранить, чтобы они не затерялись со временем."],uk:["Книга історії","Книга про події та пригоди минулого. Кіріто вирішив, що деякі історії варто зберегти, щоб вони не загубилися з часом."],en:["Book of history","A book about the events and adventures of the past. Kirito thought some stories were worth keeping so they would not be lost with time."],ja:["歴史の本","昔の出来事や冒険について書かれた本だ。忘れ去られてしまわないように、残しておきたい物語もあるからな！"]},"book of history.png"],
+['k-memory-crystal',{ru:["Кристалл воспоминаний","Небольшой кристалл, который символизирует дорогие воспоминания. Пусть он напоминает о хороших моментах и людях, которых ты встретил."],uk:["Кристал спогадів","Невеликий кристал, що символізує дорогі спогади. Нехай він нагадує про хороші миті та людей, яких ти зустрів."],en:["Memory crystal","A small crystal that represents treasured memories. May it remind you of good moments and the people you have met along the way."],ja:["思い出のクリスタル","大切な思い出を象徴する小さなクリスタルだ。楽しかった時間や、これまで出会った人たちを思い出せるといいな。"]},"memory crystal.png"],
+['k-scarf',{ru:["Тёплый шарф","Кирито выбрал для тебя тёплый шарф. Зимой даже самым опытным игрокам нужно не забывать о защите от холода!"],uk:["Теплий шарф","Кіріто обрав для тебе теплий шарф. Узимку навіть найдосвідченішим гравцям не слід забувати про захист від холоду!"],en:["Warm scarf","Kirito picked out a warm scarf for you. Even the most experienced players should remember to stay warm in winter!"],ja:["あたたかいマフラー","キリトが選んだあたたかいマフラーだ。どんなに熟練したプレイヤーでも、冬の寒さには気をつけないとな！"]},"scarf.png"],
+['k-soft-kirito',{ru:["Мягкая игрушка Кирито","Теперь у тебя есть маленький плюшевый Кирито! Пусть этот мягкий напарник напоминает о приключениях и хороших друзьях."],uk:["М’яка іграшка Кіріто","Тепер у тебе є маленький плюшевий Кіріто! Нехай цей м’який напарник нагадує про пригоди та хороших друзів."],en:["Soft Kirito plush","Now you have a little plush Kirito! May this soft companion remind you of adventures and good friends."],ja:["キリトのぬいぐるみ","小さなキリトのぬいぐるみだ！冒険や大切な仲間のことを思い出させてくれる相棒になるといいな。"]},"soft Kirito.png"],
+['k-swords',{ru:["Мечи дружбы","Пара мечей в знак дружбы и взаимовыручки. Самые важные победы не всегда достигаются в одиночку."],uk:["Мечі дружби","Пара мечів на знак дружби та взаємодопомоги. Найважливіших перемог не завжди досягають наодинці."],en:["Swords of friendship","A pair of swords to represent friendship and helping one another. The most meaningful victories are not always won alone."],ja:["友情の剣","友情と助け合いの証として贈る二本の剣だ。一番大切な勝利は、いつも一人で勝ち取るものとは限らない。"]},"swords of friendship.png"]
+];
+const P=[
+['p-energy-drink',{ru:["Энергетик «Pika Pika»","Особенный бодрящий напиток от компании Pika Pika! Пикачу уверяет, что после него настроение сразу становится электрическим."],uk:["Енергетик «Pika Pika»","Особливий бадьорий напій від компанії Pika Pika! Пікачу запевняє, що після нього настрій одразу стає електричним."],en:["Pika Pika energy drink","A special energy drink from the Pika Pika company! Pikachu promises it will give your mood an electric spark."],ja:["Pika Pikaのエナジードリンク","Pika Pika社の特別なエナジードリンク！飲めば気分までピカピカになる、とピカチュウは言っている。"]},"An awesome energy drink from the company Pika Pika.png"],
+['p-pickaball',{ru:["Пикабол","Особенный шар для приключений Пикачу. Похоже, он приготовил его как маленький сувенир для своего нового друга!"],uk:["Пікабол","Особлива куля для пригод Пікачу. Схоже, він приготував її як маленький сувенір для свого нового друга!"],en:["Pickaball","A special ball for Pikachu’s adventures. Looks like he prepared it as a little souvenir for his new friend!"],ja:["ピカボール","ピカチュウの冒険で使う特別なボールだ。新しい友達への小さなお土産として用意してくれたみたい！"]},"Pickaball.png"],
+['p-z-crystals',{ru:["Z-кристаллы Пикачу","Набор Z-кристаллов — необычный подарок для настоящего поклонника электрических приключений!"],uk:["Z-кристали Пікачу","Набір Z-кристалів — незвичайний подарунок для справжнього шанувальника електричних пригод!"],en:["Pikachu Z-Crystals","A set of Z-Crystals — an unusual gift for a true fan of electric adventures!"],ja:["ピカチュウのZクリスタル","Zクリスタルのセットだ！電気タイプの冒険が好きな人には、たまらない贈り物だな！"]},"Pikachu Z-Crystals.png"],
+['p-batteries',{ru:["Набор батареек Пикачу","Запас энергии на случай, если вокруг станет слишком темно. Пикачу говорит, что с электричеством шутки плохи!"],uk:["Набір батарейок Пікачу","Запас енергії на випадок, якщо навколо стане надто темно. Пікачу каже, що з електрикою жарти погані!"],en:["Pikachu battery set","A little reserve of power for when things get too dark. Pikachu says electricity is serious business!"],ja:["ピカチュウの電池セット","周りが暗くなったときのための電力の запасだ。ピカチュウいわく、電気を甘く見ちゃいけないぞ！"]},"a set of Pikachu batteries.png"],
+['p-lightning-icon',{ru:["Металлический значок-молния","Небольшой металлический значок в форме молнии — символ энергии и хорошего настроения."],uk:["Металевий значок-блискавка","Невеликий металевий значок у формі блискавки — символ енергії та гарного настрою."],en:["Metal lightning bolt badge","A small metal lightning-bolt badge — a symbol of energy and a cheerful spirit."],ja:["金属製の稲妻バッジ","稲妻の形をした小さな金属バッジ。元気と明るい気持ちのしるしだ！"]},"metal lightning bolt icon.png"],
+['p-soft-pika',{ru:["Мягкая игрушка Пикачу","Плюшевый Пикачу! Теперь у тебя есть мягкий электрический друг, который всегда готов поднять настроение."],uk:["М’яка іграшка Пікачу","Плюшевий Пікачу! Тепер у тебе є м’який електричний друг, який завжди готовий підняти настрій."],en:["Soft Pikachu plush","A plush Pikachu! Now you have a soft electric friend who is always ready to cheer you up."],ja:["ピカチュウのぬいぐるみ","ピカチュウのぬいぐるみだ！いつでも元気をくれる、ふわふわの電気タイプの友達だぞ。"]},"soft pika.png"]
+];
 const Y=[
 ['y-diary',{ru:["Дневник нашего будущего", "Маленький дневник, в который можно записывать самые важные моменты жизни."],uk:["Щоденник нашого майбутнього", "Маленький щоденник, у який можна записувати найважливіші моменти життя."],en:["Diary of our future", "A little diary for writing down the most important moments of your life."],ja:["未来の日記帳", "人生の大切な瞬間を書き留められる小さな日記帳。"]}],
 ['y-ribbon',{ru:["Красная лента для волос", "Украшение с бантом, похожее на аксессуары Юно."],uk:["Червона стрічка для волосся", "Прикраса з бантом, схожа на аксесуари Юно."],en:["Red hair ribbon", "A bow ornament like the ones Yuno wears."],ja:["赤いヘアリボン", "ユノのアクセサリーに似たリボン飾り。"]}],
@@ -50,7 +66,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 @keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(200deg);opacity:0}}
 </style>`);
 function open(lang,who){
-  const sets={1:G,2:A,3:H,6:Y};
+  const sets={1:G,2:A,3:H,4:K,5:P,6:Y};
   const set=sets[who];
   const messages={
     ru:{done:'Ты уже собрал все подарки от этого персонажа! Загляни к другим друзьям.',close:'Закрыть'},
@@ -78,7 +94,7 @@ function open(lang,who){
   const show=()=>{
     add(id);
     delete pending[who];savePending();
-    o.innerHTML=`<img src="${dir(id)}gift-${id}.png" alt=""><div class="card"><b></b><p></p><button>${messages[lang].close}</button></div>`;
+    o.innerHTML=`<img src="${giftImage(id)}" alt=""><div class="card"><b></b><p></p><button>${messages[lang].close}</button></div>`;
     o.querySelector('img').alt=name;
     o.querySelector('.card b').textContent=name;
     o.querySelector('.card p').textContent=description;
@@ -95,7 +111,8 @@ function open(lang,who){
   setTimeout(()=>{if(o.isConnected)show()},2100);
 }
 
-const find=id=>[...G,...A,...H,...Y].find(g=>g[0]===id);
+const find=id=>[...G,...A,...H,...K,...P,...Y].find(g=>g[0]===id);
+const giftImage=id=>{const entry=find(id);const filename=entry?.[2]||`gift-${id}.png`;return dir(id)+encodeURI(filename)};
 const sh=document.createElement('div');document.body.append(sh);
 document.head.insertAdjacentHTML('beforeend',`<style>
 #shelf button,#all button{border:0;background:none;padding:0;cursor:pointer}
@@ -117,17 +134,17 @@ sh.id='shelf';
 function view(id){
   const entry=find(id);if(!entry)return;
   const info=entry[1][currentLang]||entry[1].ru;
-  const owner=id.startsWith('y-')?6:id.startsWith('h-')?3:id.startsWith('a-')?2:1;
+  const owner=id.startsWith('y-')?6:id.startsWith('h-')?3:id.startsWith('a-')?2:id.startsWith('k-')?4:id.startsWith('p-')?5:1;
   const names={
-    ru:{1:'Наначи',2:'Асуна',3:'Хината',6:'Юно',from:'Подарок от'},
-    uk:{1:'Наначі',2:'Асуна',3:'Хіната',6:'Юно',from:'Подарунок від'},
-    en:{1:'Nanachi',2:'Asuna',3:'Hinata',6:'Yuno',from:'Gift from'},
-    ja:{1:'ナナチ',2:'アスナ',3:'ヒナタ',6:'ユノ',from:'プレゼントをくれた人'}
+    ru:{1:'Наначи',2:'Асуна',3:'Хината',4:'Кирито',5:'Пикачу',6:'Юно',from:'Подарок от'},
+    uk:{1:'Наначі',2:'Асуна',3:'Хіната',4:'Кіріто',5:'Пікачу',6:'Юно',from:'Подарунок від'},
+    en:{1:'Nanachi',2:'Asuna',3:'Hinata',4:'Kirito',5:'Pikachu',6:'Yuno',from:'Gift from'},
+    ja:{1:'ナナチ',2:'アスナ',3:'ヒナタ',4:'キリト',5:'ピカチュウ',6:'ユノ',from:'プレゼントをくれた人'}
   };
   const labels={ru:'Закрыть',uk:'Закрити',en:'Close',ja:'閉じる'};
   const o=document.createElement('div');o.id='big';
   const card=document.createElement('div');card.className='gift-detail';
-  const img=document.createElement('img');img.src=`${dir(id)}gift-${id}.png`;img.alt=info[0];
+  const img=document.createElement('img');img.src=giftImage(id);img.alt=info[0];
   const body=document.createElement('div');body.className='gift-copy';
   const title=document.createElement('b');title.textContent=info[0];
   const desc=document.createElement('p');desc.textContent=info[1];
@@ -138,7 +155,7 @@ function view(id){
   o.onclick=e=>{if(e.target===o)o.remove()};
   document.body.append(o);
 }
-function item(id){const b=document.createElement('button'),g=find(id)[1].ru[0];b.title=g;b.innerHTML=`<img src="${dir(id)}gift-${id}.png" alt="${g}">`;b.onclick=()=>view(id);return b}
+function item(id){const b=document.createElement('button'),g=find(id)[1].ru[0];b.title=g;b.innerHTML=`<img src="${giftImage(id)}" alt="${g}">`;b.onclick=()=>view(id);return b}
 function all(){const o=document.createElement('div');o.id='all';o.onclick=e=>{if(e.target===o)o.remove()};o.append(...bag.map(item));document.body.append(o)}
 function draw(){
   sh.textContent='';
