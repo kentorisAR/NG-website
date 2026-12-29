@@ -180,7 +180,7 @@ requestAnimationFrame(draw);
  }
  const loop=setInterval(tick,250);tick();
  function placeTV(){
-  const scale=window.S||1,ox=window.OX||0,oy=window.OY||0;
+  const scale=typeof S!=='undefined'?S:1,ox=typeof OX!=='undefined'?OX:0,oy=typeof OY!=='undefined'?OY:0;
   const x=ox+1080*scale,y=oy+485*scale;
   access.style.setProperty('--tv-x',x+'px');access.style.setProperty('--tv-y',y+'px');
  }
