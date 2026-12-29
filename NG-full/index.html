@@ -15,17 +15,14 @@
     <div id="clock">--д --:--:--</div>
     <div class="gate-note">Пожалуйста, не входите в комнату до Нового года.<br>Не портите себе новогоднюю магию ✨</div>
   </div>
-  <button id="tv-access" title="Сервисная кнопка телевизора" aria-label="Секретный вход">⚙</button>
 </div>
 <style>
-#gate{position:fixed;inset:0;z-index:9;pointer-events:none;font-family:Georgia,serif;color:#fff4d4;text-align:center;text-shadow:0 2px 5px #10132a,0 0 16px #ffcf75}
-#countdown{position:absolute;top:max(22px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(92vw,650px);padding:13px 18px 15px;border:1px solid #f7d58b99;border-radius:18px;background:#11152dbb;box-shadow:0 8px 35px #0005;box-sizing:border-box}
-.gate-title{font-size:clamp(18px,3vw,29px);font-weight:bold;color:#ffe2a0}
-#clock{font-size:clamp(27px,6vw,54px);font-weight:bold;letter-spacing:2px;font-variant-numeric:tabular-nums;margin:5px 0}
-.gate-note{font-size:clamp(12px,1.8vw,16px);line-height:1.45;color:#fff4dc}
-#tv-access{position:absolute;pointer-events:auto;left:calc(var(--tv-x, 80%) + 0px);top:var(--tv-y, 55%);width:clamp(27px,3vw,38px);height:clamp(27px,3vw,38px);border:1px solid #ffe5a5;border-radius:50%;background:linear-gradient(#f8d88d,#a75b2c);color:#442313;font-size:17px;cursor:pointer;box-shadow:0 0 13px #ffd36b99}
-#tv-access:focus-visible{outline:3px solid white;outline-offset:3px}
-@media(max-width:600px){#countdown{top:12px;padding:10px 12px}#tv-access{left:calc(var(--tv-x, 80%) - 5px)}}
+#gate{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 42%,#30345c 0%,#171a3a 58%,#0b1026 100%);font-family:Georgia,serif;color:#fff4d4;text-align:center;text-shadow:0 2px 5px #10132a,0 0 16px #ffcf75}
+#gate:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#c9e8ff 1px,transparent 1.5px);background-size:83px 83px,127px 127px;background-position:10px 17px,54px 62px}
+#countdown{position:relative;width:min(92vw,700px);padding:25px 24px 27px;border:1px solid #f7d58b99;border-radius:22px;background:#11152dbb;box-shadow:0 12px 55px #0008,0 0 35px #e7b85c22;box-sizing:border-box}
+.gate-title{font-size:clamp(21px,3.5vw,34px);font-weight:bold;color:#ffe2a0}
+#clock{font-size:clamp(34px,7vw,68px);font-weight:bold;letter-spacing:2px;font-variant-numeric:tabular-nums;margin:12px 0}
+.gate-note{font-size:clamp(14px,2vw,18px);line-height:1.6;color:#fff4dc}
 </style>
 <audio id="m" src="sounds/music.mp3" loop preload="auto"></audio>
 <script>
@@ -169,7 +166,7 @@ requestAnimationFrame(draw);
 </script>
 <script>
 (()=>{
- const gate=document.getElementById('gate'),clock=document.getElementById('clock'),access=document.getElementById('tv-access');
+ const gate=document.getElementById('gate'),clock=document.getElementById('clock');
  const deadline=Date.parse('2027-01-01T00:00:00+02:00');
  const fmt=n=>String(n).padStart(2,'0');
  function tick(){
@@ -179,14 +176,12 @@ requestAnimationFrame(draw);
   if(ms<=0){gate.remove();clearInterval(loop)}
  }
  const loop=setInterval(tick,250);tick();
- function placeTV(){
-  const scale=typeof S!=='undefined'?S:1,ox=typeof OX!=='undefined'?OX:0,oy=typeof OY!=='undefined'?OY:0;
-  const x=ox+1080*scale,y=oy+485*scale;
-  access.style.setProperty('--tv-x',x+'px');access.style.setProperty('--tv-y',y+'px');
- }
- placeTV();addEventListener('resize',placeTV);
- access.addEventListener('click',()=>{
-  const entered=prompt('Секретный пароль для раннего входа:');
+ // Скрытая зона совпадает с нижней круглой кнопкой телевизора.
+ c.addEventListener('click',event=>{
+  if(!document.getElementById('gate'))return;
+  const px=(event.clientX-OX)/S,py=(event.clientY-OY)/S;
+  if(Math.hypot(px-1087,py-520)>23)return;
+  const entered=prompt('Сервисная консоль телевизора. Введите пароль:');
   if(entered===null)return;
   if(entered===atob('c25vdy0yNzEy')){
    gate.remove();clearInterval(loop);
