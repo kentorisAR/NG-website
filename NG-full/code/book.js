@@ -132,13 +132,16 @@ try{yunoGreetingUnlocked=sessionStorage.getItem('yunoGreetingComplete')==='1'}ca
 document.head.insertAdjacentHTML('beforeend',`<style>
 #yuno-secret{position:fixed;inset:0;z-index:30;display:none;place-items:center;background:#100b1dcc;padding:18px;box-sizing:border-box}
 #yuno-secret.on{display:grid}
-#yuno-secret-card{position:relative;width:min(94vw,1000px,184vh);aspect-ratio:2/1;max-height:92vh;display:block;flex:none}
-#yuno-secret-card img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 42px #0009);pointer-events:none}
-#yuno-secret-open{position:absolute;z-index:4;left:59%;top:82%;width:30%;height:16%;display:block;margin:0;padding:0;border:0;border-radius:44px;background:transparent;appearance:none;-webkit-appearance:none;cursor:pointer;pointer-events:auto;touch-action:manipulation}
-#yuno-secret-close{position:absolute;z-index:5;right:-10px;top:-10px;width:38px;height:38px;border:1px solid #e9c9ff;border-radius:50%;background:#54236e;color:white;font-size:24px;line-height:1;cursor:pointer}
-@media(max-width:600px){#yuno-secret-card{width:96vw}#yuno-secret-open{left:59%;top:82%;width:30%;height:16%}#yuno-secret-close{right:0;top:-34px}}
+#yuno-secret-card{position:relative;width:min(92vw,760px);min-height:340px;max-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:clamp(24px,5vw,48px);box-sizing:border-box;border:2px solid #d9a8ff;border-radius:28px;background:radial-gradient(ellipse at 25% 20%,#8e62bd 0%,#59327e 48%,#32184e 100%);box-shadow:0 18px 55px #000b,0 0 30px #c78cff55;color:#fff3ff;text-align:center;font-family:Georgia,serif}
+#yuno-secret-card:before{content:'✦  ♡  ✧  ♡  ✦';position:absolute;top:16px;left:0;right:0;color:#f4d7ff;font-size:20px;letter-spacing:12px;opacity:.85}
+#yuno-secret-card h2{margin:12px 0 0;font-size:clamp(25px,4vw,38px);color:#ffe2ff;text-shadow:0 2px 8px #27113e}
+#yuno-secret-card p{max-width:580px;margin:0;font-size:clamp(15px,2vw,19px);line-height:1.65;color:#fff0ff}
+#yuno-secret-open{position:relative;z-index:4;display:block;width:min(340px,82%);min-height:58px;margin:8px 0 0;padding:12px 22px;border:2px solid #f2d3ff;border-radius:40px;background:linear-gradient(180deg,#c88af0,#7836a6 55%,#552078);box-shadow:0 4px 0 #321047,0 0 20px #e0aaff88;color:#fff;font: bold clamp(16px,2vw,20px) Georgia,serif;cursor:pointer;pointer-events:auto;touch-action:manipulation}
+#yuno-secret-open:hover{filter:brightness(1.12)}
+#yuno-secret-close{position:absolute;z-index:5;right:12px;top:12px;width:38px;height:38px;border:1px solid #e9c9ff;border-radius:50%;background:#54236e;color:white;font-size:24px;line-height:1;cursor:pointer}
+@media(max-width:600px){#yuno-secret-card{width:94vw;min-height:320px;padding:44px 20px 28px}#yuno-secret-card:before{letter-spacing:5px}#yuno-secret-open{width:90%}}
 </style>`);
-document.body.insertAdjacentHTML('beforeend',`<div id="yuno-secret"><div id="yuno-secret-card"><img src="Yuno-06/yuno-santa-card.png" alt="Новогодняя карточка от Юно"><button id="yuno-secret-open" aria-label="Посмотреть подарок"></button><button id="yuno-secret-close" aria-label="Закрыть">×</button></div></div>`);
+document.body.insertAdjacentHTML('beforeend',`<div id="yuno-secret"><div id="yuno-secret-card"><button id="yuno-secret-close" aria-label="Закрыть">×</button><h2>Сувенир от Санты</h2><p>Хе-хе~ Я кое-что сохранила с того самого вечера. Это маленький сувенир, который я приготовила специально для тебя, дорогой~ Надеюсь, ты оценишь мои старания. ♡</p><button id="yuno-secret-open">✦ Посмотреть подарок ✦</button></div></div>`);
 function showYunoSecret(){
  if(!yunoGreetingUnlocked)return;
  $('yuno-secret').classList.add('on');
@@ -159,7 +162,7 @@ c.addEventListener('click',event=>{
  if($('bk').classList.contains('on')||$('yuno-secret').classList.contains('on')||!yunoGreetingUnlocked)return;
  const px=(event.clientX-OX)/S,py=(event.clientY-OY)/S;
  // Узкая зона строго по контуру обычной фиолетовой коробки.
- const giftBox=px>=273&&px<=378&&py>=653&&py<=744;
+ const giftBox=px>=268&&px<=392&&py>=650&&py<=748;
  if(giftBox)showYunoSecret();
 });
 
