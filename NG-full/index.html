@@ -30,7 +30,7 @@ const play=()=>m.play().catch(()=>{});
 play();addEventListener('pointerdown',play);addEventListener('keydown',play);
 const c=document.getElementById('c'),x=c.getContext('2d');
 let W,H,S,OX,OY;
-function size(){const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;S=Math.min(W/1150,H/800);OX=(W-1200*S)/2;OY=(H-800*S)*.65;x.d=d}
+function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;S=Math.min(W/1150,H/800);OX=(W-1200*S)/2;OY=(H-800*S)*.65;x.d=d}
 addEventListener('resize',size);size();
 const P=Math.PI*2;
 
