@@ -159,7 +159,7 @@ sh.id='shelf';
 const resetButton=document.createElement('button');
 resetButton.id='gift-reset';
 resetButton.type='button';
-resetButton.textContent='▤';
+resetButton.textContent='🗑';
 resetButton.title='Сбросить подарки под ёлкой';
 resetButton.setAttribute('aria-label','Сбросить все полученные подарки');
 resetButton.onclick=()=>{
