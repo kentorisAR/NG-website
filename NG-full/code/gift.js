@@ -211,11 +211,17 @@ addEventListener('storage',e=>{if(e.key==='bag'){try{const v=JSON.parse(e.newVal
 draw();
 window.setGiftLanguage=lang=>{if(U[lang])currentLang=lang};
 window.showSecretYunoGift=()=>{
-  let unlocked=false;
+  let unlocked=false,claimed=false;
   try{unlocked=sessionStorage.getItem('yunoGreetingComplete')==='1'}catch(e){}
   if(!unlocked)return;
+  try{claimed=localStorage.getItem('yunoSantaGiftClaimed')==='1'}catch(e){}
+  if(claimed||bag.includes('y-santa-finger')){
+    try{localStorage.setItem('yunoSantaGiftClaimed','1')}catch(e){}
+    return;
+  }
+  add('y-santa-finger');
   try{localStorage.setItem('yunoSantaGiftClaimed','1')}catch(e){}
-  add('y-santa-finger');revealGift('y-santa-finger',currentLang,false);
+  revealGift('y-santa-finger',currentLang,false);
 };
 window.giftHook=(lang,v,page,who)=>{
   currentLang=lang;
