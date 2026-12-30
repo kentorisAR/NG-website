@@ -128,7 +128,8 @@ function place(){Object.assign($('open').style,{left:OX+470*S+'px',top:OY+735*S+
 addEventListener('resize',place);place();
 
 let yunoGreetingUnlocked=false;
-try{yunoGreetingUnlocked=sessionStorage.getItem('yunoGreetingComplete')==='1'}catch(e){}
+// Require completing Yuno's greeting in this page session before the easter egg can be opened.
+try{sessionStorage.removeItem('yunoGreetingComplete')}catch(e){}
 document.head.insertAdjacentHTML('beforeend',`<style>
 #yuno-secret{position:fixed;inset:0;z-index:30;display:none;place-items:center;background:#100b1dcc;padding:12px;box-sizing:border-box}
 #yuno-secret.on{display:grid}
