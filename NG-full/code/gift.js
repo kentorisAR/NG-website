@@ -147,8 +147,8 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #shelf button,#all button{border:0;background:none;padding:0;cursor:pointer}
 #shelf button{position:fixed;z-index:1;filter:drop-shadow(0 4px 4px #000a)}
 #shelf img,#all img{width:100%;height:100%;object-fit:contain}
-#shelf img.yuno-gift-art,#all img.yuno-gift-art{object-fit:cover;object-position:left center}
-#gf>img.yuno-gift-art{width:min(76vw,380px);height:min(76vw,380px);max-width:min(76vw,380px);max-height:min(76vw,380px);aspect-ratio:1;object-fit:cover;object-position:left center}
+#shelf img.yuno-gift-art,#all img.yuno-gift-art{object-fit:contain;object-position:center}
+#gf>img.yuno-gift-art{width:min(76vw,380px);height:min(76vw,380px);max-width:min(76vw,380px);max-height:min(76vw,380px);aspect-ratio:1;object-fit:contain;object-position:center}
 #gift-reset{position:fixed;z-index:12;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:42px;height:42px;border:1px solid #d9c7ef88;border-radius:50%;background:#211934b8;color:#f4eaff;font-size:19px;cursor:pointer;box-shadow:0 3px 12px #0007;opacity:.72;transition:opacity .18s,background .18s}
 #gift-reset:hover{opacity:1;background:#493264}
 #gift-reset:focus-visible{outline:2px solid #f4eaff;outline-offset:3px}
