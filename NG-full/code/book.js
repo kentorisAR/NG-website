@@ -147,8 +147,15 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 @keyframes yuno-tap-pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.35)}18%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--distance)),calc(-50% - var(--distance))) scale(.8) rotate(70deg)}}
 </style>`);
 document.body.insertAdjacentHTML('beforeend',`<div id="yuno-secret"><div id="yuno-secret-card"><button id="yuno-secret-close" aria-label="Закрыть">×</button><img id="yuno-secret-art" src="Yuno-06/yuno-santa-card.png" alt="Новогоднее послание от Юно" loading="lazy" decoding="async"><button id="yuno-secret-open" aria-label="Посмотреть подарок"></button></div></div>`);
+function yunoGiftAlreadyClaimed(){
+ try{
+  if(localStorage.getItem('yunoSantaGiftClaimed')==='1')return true;
+  const saved=JSON.parse(localStorage.getItem('bag')||'[]');
+  return Array.isArray(saved)&&saved.includes('y-santa-finger');
+ }catch(e){return false}
+}
 function showYunoSecret(){
- if(!yunoGreetingUnlocked)return;
+ if(!yunoGreetingUnlocked||yunoGiftAlreadyClaimed())return;
  $('yuno-secret').classList.add('on');
 }
 window.addEventListener('greeting:complete',e=>{
@@ -166,7 +173,7 @@ $('yuno-secret').addEventListener('click',e=>{if(e.target.id==='yuno-secret')$('
 let yunoGiftTaps=0;
 try{localStorage.removeItem('yunoGiftTaps')}catch(e){}
 c.addEventListener('click',event=>{
- if($('bk').classList.contains('on')||$('yuno-secret').classList.contains('on')||!yunoGreetingUnlocked)return;
+ if($('bk').classList.contains('on')||$('yuno-secret').classList.contains('on')||!yunoGreetingUnlocked||yunoGiftAlreadyClaimed())return;
  const px=(event.clientX-OX)/S,py=(event.clientY-OY)/S;
  // Вся поверхность фиолетовой коробки доступна для поиска пасхалки.
  const giftBox=px>=280&&px<=350&&py>=659&&py<=744;
